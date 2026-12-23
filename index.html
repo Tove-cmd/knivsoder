@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <title>Knivsöder</title>
-<meta name="version" content="69251ec47b">
+<meta name="version" content="12b2d27c54">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#e91b23">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -155,6 +155,7 @@ input[type=checkbox]:checked{border-color:var(--red);background:var(--red) url("
 header{padding-top:env(safe-area-inset-top,0px)}
 #login{position:fixed;inset:0;z-index:20;background:var(--k-red);color:#fff;overflow:auto;padding:calc(48px + env(safe-area-inset-top,0px)) 22px 40px}#login img{width:min(260px,70%);height:auto;display:block;margin-bottom:44px}#login form{display:grid;gap:16px;max-width:420px}#login h1{font-size:44px}#login p{margin:0}#login label{display:grid;gap:6px;font-weight:600}#login input{background:#fff;color:#111;border:0;min-height:54px;padding:0 14px;font:400 18px "Schibsted Grotesk",sans-serif;width:100%}#login button{min-height:54px;background:#111;color:#fff;border:0;font-weight:700}#login :focus-visible{outline:3px solid #111;outline-offset:3px}#login button.las{background:none;text-decoration:underline}#login button:disabled{opacity:.6}
 .ft{display:flex;gap:14px;align-items:center}.ft img{width:112px;height:84px;object-fit:cover;display:block}label.btn.ftb{display:inline-flex;align-items:center;cursor:pointer;justify-self:start;gap:8px}.ftb:focus-within{outline:3px solid var(--red);outline-offset:2px}.jb .val{display:grid;gap:8px;flex:none}
+.tbs{display:grid}
 </style>
 
 <script src="supabase.js"></script>
@@ -305,6 +306,7 @@ async function runJob(j){
   if(!imgs.length&&src.text.length<40)throw{code:'images_unavailable'};
   say('Översätter och räknar om');
   const d=await ksImport.recept(src.text.slice(0,60000),glossText(),imgs);
+  if(j.av)throw{};
   if(!d||d.error||!Array.isArray(d.ings))throw{msg:j.imgs?'Hittade ingen recepttext i bilden.':'Hittade inget recept i källan.',tom:true};
   say('Sparar');
   let photo=src.photo;if(j.foto)photo=await shrink(j.foto,1400).catch(()=>{j.warn='Receptet sparades, men fotot gick inte att läsa.';return null});if(src.web){say('Hämtar fotot');photo=await src.web;if(!photo)j.warn='Receptet är klart, men fotot gick inte att hämta.'}const b=d.photoBox;
@@ -317,7 +319,7 @@ async function runJob(j){
   const os=Array.isArray(d.origSteps)&&d.origSteps.length===d.steps?.length,sp=(Array.isArray(d.steps)?d.steps:[]).map((x,n)=>[str(x),os?str(d.origSteps[n]):'']).filter(x=>x[0]);
   const r={title:str(d.title)||'Namnlöst recept',origTitle:str(d.origTitle),servings:nn(d.servings),time:str(d.time),category:CATS.includes(d.category)?d.category:'Övrigt',
     ings:d.ings.map(i=>({group:str(i.group),a:nn(i.a),b:nn(i.b),unit:nn(i.a)?str(i.unit):'',name:str(i.name),note:str(i.note),orig:str(i.orig)})).filter(i=>i.name),
-    steps:sp.map(x=>x[0]),origSteps:os?sp.map(x=>x[1]):[],notes:str(d.notes),warnings,photo:pid,pages,url:j.url||'',imgs:(src.imgs||[]).slice(0,5),source:j.url||j.text?src.text.slice(0,20000):'',checked:false,created:Date.now(),books:j.book?[j.book]:[]};
+    steps:sp.map(x=>x[0]),origSteps:os?sp.map(x=>x[1]):[],notes:str(d.notes),warnings,photo:pid,pages,url:j.url||'',imgs:(src.imgs||[]).slice(0,5),source:j.url||j.text?src.text.slice(0,20000):'',checked:false,created:Date.now(),books:(j.books||[]).filter(i=>books.some(b=>b.id===i))};
   const id=uid();await db.doc('recipes/'+id).set(r);
   j.id=id;j.title=r.title;if(j.link)await db.doc('links/'+j.link).delete().catch(()=>{});
 }
@@ -326,7 +328,7 @@ async function runQueue(){
   for(let j;j=jobs.find(x=>x.st==='wait');){
     j.st='run';drawJobs();
     try{await runJob(j);j.st='ok';if(route().v!=='importera')toast('Klart: '+j.title)}
-    catch(e){if(e?.nolink){try{await db.doc('links/'+(j.link||uid())).set({url:j.url,created:Date.now()});j.st='saved';toast('Länken är sparad.');if(!visJobs().length&&route().v==='importera'){formOpen=true;render(true)}}catch(x){j.st='err';j.say='Länken kunde inte sparas. Försök igen.'}drawJobs();continue}j.st='err';j.tom=!!e?.tom;j.say=e?.msg||ERR[e?.code]||'Något gick fel vid importen. Försök igen.';if(['rate_limited','not_granted','session_expired','sampling_disabled'].includes(e?.code))for(const x of jobs)if(x.st==='wait'){x.st='err';x.say=j.say}}
+    catch(e){if(j.av)continue;if(e?.nolink){try{await db.doc('links/'+(j.link||uid())).set({url:j.url,created:Date.now()});j.st='saved';toast('Länken är sparad.');if(!visJobs().length&&route().v==='importera'){formOpen=true;render(true)}}catch(x){j.st='err';j.say='Länken kunde inte sparas. Försök igen.'}drawJobs();continue}j.st='err';j.tom=!!e?.tom;j.say=e?.msg||ERR[e?.code]||'Något gick fel vid importen. Försök igen.';if(['rate_limited','not_granted','session_expired','sampling_disabled'].includes(e?.code))for(const x of jobs)if(x.st==='wait'){x.st='err';x.say=j.say}}
     drawJobs();
   }
   running=false;
@@ -334,10 +336,10 @@ async function runQueue(){
 const showProc=()=>{formOpen=false;if(route().v!=='importera')location.hash='importera';render(true);scrollTo(0,0)};
 function addFiles(list){
   const fs=[...list],pdfs=fs.filter(f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name)),imgs=fs.filter(f=>f.type.startsWith('image/')&&!pdfs.includes(f));
-  for(const f of pdfs)jobs.push({name:f.name,pdf:f,st:'wait',book:toBook});
+  for(const f of pdfs)jobs.push({name:f.name,pdf:f,st:'wait',books:toBook});
   const inn=route().v==='importera'&&$('paste')?$('paste').value.trim():'';
   if(inn&&imgs.length===1&&!pdfs.length){setFoto(imgs[0]);return toast('Bilden blir foto till receptet. Tryck på Importera.')}
-  if(imgs.length)jobs.push({name:imgs.length>1?imgs.length+' bilder':imgs[0].name||'Bild',imgs,st:'wait',book:toBook});
+  if(imgs.length)jobs.push({name:imgs.length>1?imgs.length+' bilder':imgs[0].name||'Bild',imgs,st:'wait',books:toBook});
   if(!pdfs.length&&!imgs.length)return toast('Välj en PDF eller en bild.');
   showProc();runQueue();
 }
@@ -346,7 +348,7 @@ function addFiles(list){
 const P={up:'M6 14.500l6-6 6 6',ok:'M5 12.500l4.500 4.500L19 7',down:'M6 9.500l6 6 6-6',book:'M5 4.5A1.5 1.5 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500 1.500 1.500 0 0 0 6.500 21H19M9 7.500h6',cart:'M3 4h2.500l2 11h10l2-8H6.200M9 20h.01M16.500 20h.01',plus:'M12 5v14M5 12h14',back:'M15 5l-7 7 7 7',dots:'M5.500 12h.01M12 12h.01M18.500 12h.01',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.500 16.500L21 21',sort:'M8 5v14M4.500 15.500L8 19l3.500-3.500M16 19V5M12.500 8.500L16 5l3.500 3.500',rows:'M4 6h16M4 12h16M4 18h16',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',pan:'M3 10h12v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM15 11h6M6.500 6.500V5M11 6.500V5',edit:'M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z',link:'M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700L12 17',file:'M6 3h8l4 4v14H6zM14 3v4h4M9 17l2.500-3 1.500 1.500 1-1 1.500 2.500z',x:'M6 6l12 12M18 6L6 18',trash:'M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const mem=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
-let books=[],sheet=null,fresh=null,origin='',part='ing',toBook='',rowsView=mem('ks-rows')!=='0',byName=mem('ks-name')==='1';
+let books=[],sheet=null,fresh=null,origin='',part='ing',toBook=[],rowsView=mem('ks-rows')!=='0',byName=mem('ks-name')==='1';
 const route=()=>{const h=location.hash.slice(1),m=h.match(/^(r|andra|b)-([a-z0-9]+)$/);return m?{v:m[1]==='b'?'bok':m[1],id:m[2]}:h==='inkop'||h==='importera'?{v:h}:{v:'list',tab:h==='alla'?'alla':'bok'}};
 const booksOf=r=>books.filter(b=>(r.books||[]).includes(b.id));
 const inBook=id=>recipes.filter(r=>id==='utan'?!booksOf(r).length:(r.books||[]).includes(id));
@@ -373,10 +375,10 @@ function drawJobs(){
   const sub=$('jobsub');if(sub)sub.textContent=n?'Du kan lägga till fler eller bläddra vidare i appen under tiden. Recepten tas i tur och ordning. Stäng bara inte appen.':'';
   /* Byt bara ut kort som ändrat läge, så att rörelsen inte startar om vid varje statusrad. */
   const ks=new Set();
-  jobs.forEach((j,i)=>{if(j.st==='saved')return;const k='jb-'+i,sig=[j.st,j.title,j.warn].join('|');ks.add(k);let c=$(k);
+  jobs.forEach((j,i)=>{if(j.st==='saved')return;const k='jb-'+i,sig=[j.st,jobName(j),j.warn].join('|');ks.add(k);let c=$(k);
     if(c&&c.dataset.sig===sig){c.querySelector('.say').textContent=jobSay(j);return}
-    const b=books.find(x=>x.id===j.book),d=document.createElement('div');d.id=k;d.dataset.sig=sig;d.className='jb '+(b?kb(b):'kb kbx')+(j.st==='run'?' run':'');
-    d.innerHTML=`<div><b>${esc(jobName(j))}</b>${b?`<small>Till ${esc(b.title)}</small>`:''}<span class="say" role="status">${esc(jobSay(j))}</span></div>${j.st==='ok'?`<a class="btn" href="#r-${j.id}">Öppna</a>`:j.st==='err'?`<div class="val">${j.tom&&j.imgs?`<button data-a="asfoto" data-i="${i}">Använd som foto</button>`:''}${j.tom&&j.imgs?'':`<button data-a="retry" data-i="${i}">Försök igen</button>`}<button data-a="nojob" data-i="${i}">Ta bort</button></div>`:''}${j.st==='run'?'<i class="gl"></i>':''}`;
+    const bs=books.filter(x=>(j.books||[]).includes(x.id)),b=bs[0],d=document.createElement('div');d.id=k;d.dataset.sig=sig;d.className='jb '+(b?kb(b):'kb kbx')+(j.st==='run'?' run':'');
+    d.innerHTML=`<div><b>${esc(jobName(j))}</b>${b?`<small>Till ${esc(bs.map(x=>x.title).join(', '))}</small>`:''}<span class="say" role="status">${esc(jobSay(j))}</span></div>${j.st==='ok'?`<a class="btn" href="#r-${j.id}">Öppna</a>`:j.st==='err'?`<div class="val">${j.tom&&j.imgs?`<button data-a="asfoto" data-i="${i}">Använd som foto</button>`:''}${j.tom&&j.imgs?'':`<button data-a="retry" data-i="${i}">Försök igen</button>`}<button data-a="nojob" data-i="${i}">Ta bort</button></div>`:`<button data-a="stopp" data-i="${i}">Avbryt</button>`}${j.st==='run'?'<i class="gl"></i>':''}`;
     c?c.replaceWith(d):e.append(d)});
   [...e.children].forEach(c=>{if(!ks.has(c.id))c.remove()});
 }
@@ -384,8 +386,8 @@ const vProc=()=>`<div class="w"><div class="form"><h1 id="jobhead"></h1><p class
 const vImport=()=>!formOpen&&visJobs().length?vProc():`${visJobs().length?'<div id="jobs"></div>':''}<div class="w"><div class="form"><h1>Lägg till recept</h1><p class="soft" style="margin:-10px 0 0">Claude översätter till svenska och metriska mått. Mängder som saknas i originalet lämnas tomma.</p>
 <label for="paste">Länk eller text<textarea id="paste" rows="3" placeholder="Klistra in en eller flera länkar, eller hela receptet">${esc(paste)}</textarea></label>
 <div class="fld"><b>Foto till receptet</b>${foto?`<div class="ft"><img src="${fotoUrl}" alt="Valt foto"><button data-a="nofoto">Ta bort</button></div>`:`<label class="btn ftb" for="foto">${ic('plus')}Lägg till foto<input class="sr" type="file" id="foto" accept="image/jpeg,image/png,image/webp"></label>`}</div>
-<div class="fld"><b id="tb-l">Lägg i kokbok</b>${(b=>`<button id="tobook" class="pickb ${b?kb(b):''}" data-a="target" data-v="${b?b.id:''}" aria-describedby="tb-l"><span>${b?esc(b.title):'Ingen kokbok'}</span>${ic('down')}</button>`)(books.find(b=>b.id===toBook))}</div>
-<button class="main" data-a="paste">Importera</button>
+<div class="fld"><b id="tb-l">Lägg i en eller flera kokböcker</b><div class="tbs">${(l=>(l.length?l:[null]).map((b,n)=>`<button ${n?'':'id="tobook"'} class="pickb ${b?kb(b):''}" data-a="target" data-v="${b?b.id:''}" aria-describedby="tb-l"><span>${b?esc(b.title):'Ingen kokbok'}</span>${n===Math.max(0,l.length-1)?ic('down'):''}</button>`).join(''))(books.filter(b=>toBook.includes(b.id)))}</div></div>
+<div class="two"><button class="main" data-a="paste">Importera</button><button data-a="avbryt">Avbryt</button></div>
 <h2 style="margin-top:14px">Har du receptet som PDF eller bild?</h2>
 <label class="drop" id="drop">Välj PDF eller skärmbilder<small>Texten läses av. Varje PDF blir ett recept. Bilder du väljer tillsammans blir ett.</small><input class="sr" type="file" id="file" multiple accept="application/pdf,image/jpeg,image/png,image/webp"></label></div>${visJobs().length?'':'<div id="jobs"></div>'}<div id="links"></div></div>`;
 
@@ -458,10 +460,10 @@ function drawSheet(){
   if(s.k==='menu'){t=esc(b?.title);const bi=books.findIndex(x=>x.id===s.bid);h=opt('rename','edit','Byt namn eller färg')+(bi>0?opt('bookup','up','Flytta upp i listan'):'')+(bi<books.length-1?opt('bookdown','down','Flytta ner i listan'):'')+opt('delbook','trash',s.arm?'Tryck igen för att ta bort':'Ta bort kokboken','Recepten finns kvar under Alla recept')}
   if(s.k==='books'){t='Lägg i kokbok';h=books.map(x=>bopt(x,'',`<input type="checkbox" id="k-${x.id}" data-bk="${x.id}" ${(r?.books||[]).includes(x.id)?'checked':''}>`)).join('')+opt('newbook','plus','Ny kokbok')}
   if(s.k==='move'){t='Flytta till';h=`<p class="soft" style="margin:0 0 6px">${esc(r?.title)}</p>`+books.filter(x=>x.id!==s.from).map(x=>bopt(x,'moveto')).join('')+opt('newbook','plus','Ny kokbok')}
-  if(s.k==='target'){t='Lägg i kokbok';h=books.map(x=>bopt(x,'settarget',x.id===toBook?ic('ok'):'')).join('')+`<button class="opt" data-a="settarget" data-i=""><span class="d">${ic('x')}</span><span>Ingen kokbok<small>Hamnar under Utan kokbok</small></span>${toBook?'':ic('ok')}</button>`+opt('newbook','plus','Ny kokbok')}
+  if(s.k==='target'){t='Lägg i kokböcker';h=books.map(x=>bopt(x,'',`<input type="checkbox" id="t-${x.id}" data-tb="${x.id}" ${toBook.includes(x.id)?'checked':''}>`)).join('')+opt('newbook','plus','Ny kokbok')}
   if(s.k==='pick'){t='Välj recept';h=recipes.map(x=>`<label class="opt">${pic(x)}<span>${esc(x.title)}</span><input type="checkbox" id="p-${x.id}" data-rk="${x.id}" ${(x.books||[]).includes(s.bid)?'checked':''}></label>`).join('')}
   if(s.k==='row'){if(!r)return;const c=rowOf(r,s);t=s.kind==='t'?'Rätta namnet':s.kind==='i'?'Rätta ingrediensen':'Rätta steg '+(s.n+1);h=`<div class="form" style="padding:0">${c.orig?`<p class="orig">${esc(c.orig)}</p>`:''}<label for="rowtext">På svenska<textarea id="rowtext" rows="${s.kind==='s'?5:2}">${esc(s.text??c.text)}</textarea></label><div class="two"><button data-a="suggest">Ny översättning</button><button class="main" data-a="saverow">Spara</button></div>${s.kind==='t'?'':`<button data-a="flag">${c.flag?'Ta bort markeringen':'Markera för att kolla senare'}</button>`}${s.kind==='s'?'<small class="soft">Mängder inom {{ }} skalas med portionerna.</small>':''}</div>`}
-  const d=document.createElement('div');d.className='shade'+(s.k==='name'||s.k==='row'?' topp':'');d.id='shade';d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${t}"><div class="top"><h2>${t}</h2><button class="ico" data-a="closesheet" aria-label="Stäng">${ic('x')}</button></div>${h}${s.k==='pick'||s.k==='books'?'<button class="main" style="width:100%;margin-top:14px" data-a="closesheet">Klar</button>':''}</div>`;
+  const d=document.createElement('div');d.className='shade'+(s.k==='name'||s.k==='row'?' topp':'');d.id='shade';d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${t}"><div class="top"><h2>${t}</h2><button class="ico" data-a="closesheet" aria-label="Stäng">${ic('x')}</button></div>${h}${s.k==='pick'||s.k==='books'||s.k==='target'?'<button class="main" style="width:100%;margin-top:14px" data-a="closesheet">Klar</button>':''}</div>`;
   d.onclick=e=>{if(e.target===d)closeSheet()};document.body.append(d)}
 
 const shopAmt=s=>{let a=s.a,u=s.unit;if(a==null)return'';if(u==='g'&&a>=1000){a/=1000;u='kg'}if(u==='ml'){if(a>=1000){a/=1000;u='l'}else if(a>=50){a/=100;u='dl'}}return[fmt(a,u),u].filter(Boolean).join(' ')+(s.plus?' + lite till':'')};
@@ -535,14 +537,14 @@ const shiftBook=async d=>{const ids=books.map(b=>b.id),i=ids.indexOf(sheet.bid),
 const markCook=()=>{const r=recipes.find(x=>x.id===cook.id),d=doneOf(r);if(!d.includes(cook.i))setDone(r,[...d,cook.i])};
 const ACT={
   add:()=>openSheet({k:'add'}),closesheet:closeSheet,
-  golink:()=>{toBook=route().v==='bok'&&route().id!=='utan'?route().id:'';closeSheet();formOpen=true;jobs=jobs.filter(j=>j.st!=='ok');location.hash='importera';render(true);$('paste')?.focus()},
+  golink:()=>{toBook=route().v==='bok'&&route().id!=='utan'?[route().id]:[];closeSheet();formOpen=true;jobs=jobs.filter(j=>j.st!=='ok');location.hash='importera';render(true);$('paste')?.focus()},
   write:()=>{const b=route();fresh={id:uid(),title:'',origTitle:'',servings:null,time:'',category:'Övrigt',ings:[],steps:[],notes:'',warnings:[],photo:null,pages:[],source:'',url:'',checked:true,created:Date.now(),books:b.v==='bok'&&b.id!=='utan'?[b.id]:[]};closeSheet();const f=fresh;location.hash='andra-'+f.id},
   color:b=>{sheet.color=+b.dataset.i;drawSheet();document.querySelector('.swatch [aria-pressed=true]').focus()},
   newbook:()=>openSheet({k:'name',color:books.length%6,rid:sheet?.k==='books'||sheet?.k==='move'?sheet.rid:null,move:sheet?.k==='move',target:sheet?.k==='target',from:sheet?.from}),
   savebook:async()=>{const t=$('booktitle').value.trim(),s=sheet;if(!t)return toast('Kokboken behöver ett namn.');
     if(s.bid){await db.doc('books/'+s.bid).update({title:t,color:s.color});return closeSheet()}
     const id=uid();await db.doc('books/'+id).set({title:t,color:s.color,created:Date.now()});if(!books.some(b=>b.id===id))books.unshift({id,title:t,color:s.color,created:Date.now()});
-    if(s.target){toBook=id;closeSheet();return render(true)}
+    if(s.target){toBook=[...toBook,id];closeSheet();return render(true)}
     if(s.move){closeSheet();return await moveRec(recipes.find(r=>r.id===s.rid),id,s.from)}
     if(s.rid){await setBook(recipes.find(r=>r.id===s.rid),id,true);openSheet({k:'books',rid:s.rid});render(true)}else{closeSheet();location.hash='b-'+id}},
   bookup:()=>shiftBook(-1),bookdown:()=>shiftBook(1),
@@ -551,7 +553,7 @@ const ACT={
   pick:()=>openSheet({k:'pick',bid:route().id}),inbooks:()=>openSheet({k:'books',rid:cur().id}),
   sort:()=>{byName=!byName;mem('ks-name',byName?'1':'0');render(true);toast(byName?'Sorterat A till Ö.':onBooks()?'Din egen ordning.':'Nyast först.')},view:()=>{rowsView=!rowsView;mem('ks-rows',rowsView?'1':'0');render(true)},
   more:()=>{formOpen=true;jobs=jobs.filter(j=>j.st!=='ok');render(true);scrollTo(0,0);$('paste')?.focus()},
-  target:()=>openSheet({k:'target'}),settarget:b=>{toBook=b.dataset.i;closeSheet();render(true)},
+  target:()=>openSheet({k:'target'}),
   move:b=>openSheet({k:'move',rid:b.dataset.i,from:route().id}),
   moveto:async b=>{const s=sheet;closeSheet();await moveRec(recipes.find(r=>r.id===s.rid),b.dataset.i,s.from)},
   row:b=>openSheet({k:'row',rid:cur().id,kind:b.dataset.k,n:+b.dataset.n}),
@@ -577,11 +579,13 @@ const ACT={
   showdone:()=>{showDone=!showDone;render(true)},redo:()=>{setDone(cur(),[]);showDone=false;render(true);scrollTo(0,0)},
   part:b=>{part=b.dataset.v;render(true)},
   cat:b=>{cat=b.dataset.v;render(true)},
-  paste:()=>{if(!sample)return toast('Importen kräver att du är inloggad.');paste=$('paste').value.trim();const ft=foto;const us=(paste.match(/https?:\/\/[^\s<>"]+\.[^\s<>"]+/gi)||[]).map(u=>u.replace(/[.,;:!?)\]]+$/,''));if(us.length&&paste.replace(/https?:\/\/\S+/gi,'').trim().length<250){const en=new Set(us);if(ft&&en.size>1)return toast('Ett foto kan bara höra till en länk. Ta en länk i taget.');for(const u of en)jobs.push({name:u,url:u,st:'wait',book:toBook,foto:ft});setFoto();paste='';showProc();return void runQueue()}if(paste.length<30)return toast('Klistra in hela receptet först.');jobs.push({name:paste.split('\n')[0].slice(0,60),text:paste,st:'wait',book:toBook,foto:ft});setFoto();paste='';showProc();runQueue()},
-  fetchlink:b=>{const l=links.find(x=>x.id===b.dataset.i);if(!sample)return toast('Importen kräver att du är inloggad.');jobs=jobs.filter(j=>j.link!==l.id);jobs.push({name:l.url,url:l.url,link:l.id,st:'wait',book:toBook});showProc();runQueue()},
+  paste:()=>{if(!sample)return toast('Importen kräver att du är inloggad.');paste=$('paste').value.trim();const ft=foto;const us=(paste.match(/https?:\/\/[^\s<>"]+\.[^\s<>"]+/gi)||[]).map(u=>u.replace(/[.,;:!?)\]]+$/,''));if(us.length&&paste.replace(/https?:\/\/\S+/gi,'').trim().length<250){const en=new Set(us);if(ft&&en.size>1)return toast('Ett foto kan bara höra till en länk. Ta en länk i taget.');for(const u of en)jobs.push({name:u,url:u,st:'wait',books:toBook,foto:ft});setFoto();paste='';showProc();return void runQueue()}if(paste.length<30)return toast('Klistra in hela receptet först.');jobs.push({name:paste.split('\n')[0].slice(0,60),text:paste,st:'wait',books:toBook,foto:ft});setFoto();paste='';showProc();runQueue()},
+  fetchlink:b=>{const l=links.find(x=>x.id===b.dataset.i);if(!sample)return toast('Importen kräver att du är inloggad.');jobs=jobs.filter(j=>j.link!==l.id);jobs.push({name:l.url,url:l.url,link:l.id,st:'wait',books:toBook});showProc();runQueue()},
   dellink:b=>db.doc('links/'+b.dataset.i).delete(),
+  avbryt:()=>{setFoto();paste='';if(active())return showProc();jobs=[];location.hash=origin},
+  stopp:b=>{const j=jobs[b.dataset.i];j.av=true;jobs=jobs.filter(x=>x!==j);if(!visJobs().length)formOpen=true;render(true);toast('Importen är avbruten.')},
   nofoto:()=>setFoto(),
-  asfoto:b=>{const j=jobs[b.dataset.i];jobs=jobs.filter(x=>x!==j&&x.st!=='ok');toBook=j.book||toBook;formOpen=true;setFoto(j.imgs[0]);scrollTo(0,0);toast(paste?'Fotot är tillagt. Tryck på Importera.':'Fotot är tillagt. Klistra in receptet.')},
+  asfoto:b=>{const j=jobs[b.dataset.i];jobs=jobs.filter(x=>x!==j&&x.st!=='ok');toBook=j.books||toBook;formOpen=true;setFoto(j.imgs[0]);scrollTo(0,0);toast(paste?'Fotot är tillagt. Tryck på Importera.':'Fotot är tillagt. Klistra in receptet.')},
   nojob:b=>{const j=jobs[b.dataset.i];jobs=jobs.filter(x=>x!==j);if(!visJobs().length)formOpen=true;render(true)},
   retry:b=>{jobs[b.dataset.i].st='wait';drawJobs();runQueue()},
   minus:()=>{const r=cur(),p=port[r.id]||base(r);port[r.id]=p<=1?Math.max(.5,p/2):p-1;render(true)},
@@ -601,12 +605,13 @@ const ACT={
   copyshop:()=>copy(shop.filter(s=>!s.done).map(s=>[shopAmt(s),s.name].filter(Boolean).join(' ')).join('\n')),
 };
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;if(!db&&!['cat','paste','closesheet','sort','view','target','settarget'].includes(b.dataset.a))return toast('Sparade recept går inte att nå just nu.');try{await ACT[b.dataset.a](b)}catch(x){toast('Det gick inte att spara. Försök igen.')}});
+document.addEventListener('change',e=>{const i=e.target.dataset?.tb;if(!i)return;toBook=e.target.checked?[...toBook,i]:toBook.filter(x=>x!==i);render(true)});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value;$('grid').innerHTML=gridHtml()}else if(t.id==='paste')paste=t.value;else if((t.id==='booktitle'||t.id==='rowtext')&&sheet)sheet.text=t.value;else if(t.dataset.f&&draft)draft[t.dataset.f]=t.value});
 document.addEventListener('change',async e=>{const t=e.target;try{
   if(t.dataset.bk){await setBook(recipes.find(r=>r.id===sheet.rid),t.dataset.bk,t.checked);render(true);if(sheet)drawSheet()}
   else if(t.dataset.rk){await setBook(recipes.find(r=>r.id===t.dataset.rk),sheet.bid,t.checked);render(true)}
   else if(t.id==='foto'){if(t.files[0])setFoto(t.files[0])}
-  else if(t.id==='file'||t.id==='sheetfile'){if(t.id==='sheetfile')toBook=route().v==='bok'&&route().id!=='utan'?route().id:'';if(!sample||!db)toast('Importen kräver att du är inloggad.');else addFiles(t.files);t.value='';if(sheet)closeSheet()}
+  else if(t.id==='file'||t.id==='sheetfile'){if(t.id==='sheetfile')toBook=route().v==='bok'&&route().id!=='utan'?[route().id]:[];if(!sample||!db)toast('Importen kräver att du är inloggad.');else addFiles(t.files);t.value='';if(sheet)closeSheet()}
   else if(t.id==='f-photo'&&t.files[0])await setPhoto(cur(),await shrink(t.files[0],1400));
   else if(t.dataset.t){const id=route().id,s=ticks[id]||(ticks[id]=new Set());t.checked?s.add(+t.dataset.t):s.delete(+t.dataset.t)}
   else if(t.dataset.s)await db.doc('shopping/'+t.dataset.s).update({done:t.checked});
