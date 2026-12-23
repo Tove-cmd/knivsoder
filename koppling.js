@@ -59,6 +59,20 @@ let senast=0;
 const uppdatera=()=>{if(!user||document.hidden||Date.now()-senast<4000)return;senast=Date.now();for(const c in subs)pull(c).catch(()=>{})};
 addEventListener('focus',uppdatera);document.addEventListener('visibilitychange',uppdatera);
 
+/* Ny version: hämta den när appen öppnas eller tas fram, men aldrig mitt i en import eller när något är ifyllt. */
+const minVersion=document.querySelector('meta[name=version]')?.content;let kollad=0;
+async function nyVersion(){
+  if(!minVersion||document.hidden||Date.now()-kollad<30000)return;kollad=Date.now();
+  try{
+    const r=await fetch('./?v='+Date.now(),{cache:'no-store'}),v=r.ok&&(await r.text()).match(/<meta name="version" content="([^"]+)"/)?.[1];
+    if(!v||v===minVersion||sessionStorage.getItem('ks-ny')===v)return;
+    const upptagen=document.querySelector('.shade,.cook,#login,.jb')||document.body.classList.contains('bz')||[...document.querySelectorAll('input:not([type=file]),textarea')].some(e=>e.value.trim());
+    if(upptagen)return;
+    sessionStorage.setItem('ks-ny',v);await fetch(location.pathname,{cache:'reload'});location.reload();
+  }catch(e){}
+}
+addEventListener('load',()=>setTimeout(nyVersion,800));document.addEventListener('visibilitychange',nyVersion);
+
 /* ---------- import ---------- */
 async function server(body){
   const{data,error}=await sb.functions.invoke('import',{body});
