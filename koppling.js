@@ -1,6 +1,18 @@
 /* Kopplar Knivsöder till Supabase: inloggning, recept, bilder och import. */
 (()=>{
-const sb=supabase.createClient(KNIVSODER.url,KNIVSODER.key,{auth:{storageKey:'knivsoder-auth'}});
+const KEY='knivsoder-auth';
+/* Inloggningen sparas på två ställen, för iPhone kan tappa det ena när appen stängs hastigt. Den nyaste gäller. */
+const lada=new Promise(y=>{setTimeout(()=>y(null),1500);try{const q=indexedDB.open('knivsoder',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>y(q.result);q.onerror=()=>y(null)}catch(e){y(null)}});
+const lasLada=async k=>{const d=await lada;return d?new Promise(y=>{setTimeout(()=>y(null),1500);try{const q=d.transaction('s').objectStore('s').get(k);q.onsuccess=()=>y(q.result||null);q.onerror=()=>y(null)}catch(e){y(null)}}):null};
+const skrivLada=async(k,o)=>{const d=await lada;if(d)await new Promise(y=>{setTimeout(y,1500);try{const t=d.transaction('s','readwrite',{durability:'strict'});t.objectStore('s').put(o,k);t.oncomplete=t.onerror=t.onabort=()=>y()}catch(e){y()}})};
+const lager={
+  async getItem(k){let v=null,t=0;try{v=localStorage.getItem(k);t=+localStorage.getItem(k+'-tid')||0}catch(e){}const b=await lasLada(k);if(!b||b.t<t||b.t===t&&v!=null){if(v!=null&&!b)skrivLada(k,{v,t});return v}if(b.v!=null)try{localStorage.setItem(k,b.v);localStorage.setItem(k+'-tid',b.t)}catch(e){}return b.v},
+  async setItem(k,v){const t=Date.now();try{localStorage.setItem(k,v);localStorage.setItem(k+'-tid',t)}catch(e){}await skrivLada(k,{v,t})},
+  async removeItem(k){const t=Date.now();try{localStorage.removeItem(k);localStorage.setItem(k+'-tid',t)}catch(e){}await skrivLada(k,{v:null,t})}
+};
+try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
+const hade=lager.getItem(KEY).catch(()=>null);
+const sb=supabase.createClient(KNIVSODER.url,KNIVSODER.key,{auth:{storageKey:KEY,storage:lager}});
 let user=null,open;const inne=new Promise(y=>open=y);
 const laddad=new Set(),cols={},subs={},urls=new Map(),DAG=864e5;
 const ok=({data,error})=>{if(error)throw error;return data};
@@ -81,8 +93,18 @@ function login(steg,fel){
 sb.auth.onAuthStateChange((h,s)=>setTimeout(()=>{
   if(s?.user){if(user&&user.id!==s.user.id)return location.reload();if(user)return;user=s.user;readUrls();$('login')?.remove();open();$('konto').hidden=false}
   else if(user)location.reload();
-  else login('epost');
+  else ingen();
 }));
+/* Ingen inloggning just nu: visa bara formuläret om det verkligen inte finns någon sparad. Annars är det nätet. */
+let vantar=0;
+const vanta=()=>{const m=$('app');if(m&&!user)m.innerHTML='<p class="w soft" style="padding-block:32px">Får ingen kontakt med servern. Försöker igen …</p>'};
+async function ingen(){
+  if(user||$('login'))return;
+  if(await lager.getItem(KEY)){vanta();clearTimeout(vantar);vantar=setTimeout(async()=>{if(user)return;try{if((await fetch(KNIVSODER.url+'/auth/v1/health',{headers:{apikey:KNIVSODER.key},cache:'no-store'})).ok&&!user)return location.reload()}catch(e){}if(!user)ingen()},4000);return}
+  if(user||$('login'))return;
+  login('epost',await hade?'Den sparade inloggningen gäller inte längre. Logga in igen.':'');
+}
+setTimeout(async()=>{if(!user&&!$('login')&&await hade)vanta()},7000);
 
 /* ---------- konto och säkerhetskopia ---------- */
 const tillData=b=>new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result);r.onerror=n;r.readAsDataURL(b)});
