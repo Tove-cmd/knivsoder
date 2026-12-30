@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <title>Knivsöder</title>
-<meta name="version" content="98a2e72677">
+<meta name="version" content="c410266cfe">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#e91b23">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -152,11 +152,12 @@ input[type=checkbox]:checked{border-color:var(--red);background:var(--red) url("
 .opt .d{width:44px;height:44px;background:var(--tint);color:var(--red);display:grid;place-items:center;flex:none}.opt small{display:block;font-weight:400;color:var(--soft);font-size:14px}.opt>span:not(.d){flex:1}.opt .pic{width:48px;margin:0;flex:none}.opt .pic b{font-size:26px}.opt .dot{width:48px;height:48px;flex:none}
 #toast{position:fixed;left:50%;top:14px;translate:-50%;background:var(--ink);color:var(--bg);padding:12px 20px;z-index:9;width:max-content;max-width:92vw;text-align:center;font-weight:500}
 #konto{background:none;border:0;color:#fff;width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none;cursor:pointer}
-header{padding-top:env(safe-area-inset-top,0px)}
 #login{position:fixed;inset:0;z-index:20;background:var(--k-red);color:#fff;overflow:auto;padding:calc(48px + env(safe-area-inset-top,0px)) 22px 40px}#login img{width:min(260px,70%);height:auto;display:block;margin-bottom:44px}#login form{display:grid;gap:16px;max-width:420px}#login h1{font-size:44px}#login p{margin:0}#login label{display:grid;gap:6px;font-weight:600}#login input{background:#fff;color:#111;border:0;min-height:54px;padding:0 14px;font:400 18px "Schibsted Grotesk",sans-serif;width:100%}#login button{min-height:54px;background:#111;color:#fff;border:0;font-weight:700}#login :focus-visible{outline:3px solid #111;outline-offset:3px}#login button.las{background:none;text-decoration:underline}#login button:disabled{opacity:.6}
 .ft{display:flex;gap:14px;align-items:center}.ft img{width:112px;height:84px;object-fit:cover;display:block}label.btn.ftb{display:inline-flex;align-items:center;cursor:pointer;justify-self:start;gap:8px}.ftb:focus-within{outline:3px solid var(--red);outline-offset:2px}.jb .val{display:grid;gap:8px;flex:none}
 .tbs{display:grid}
 .ing li.ny,.steps li.ny{border:0;padding:8px 0 14px;display:block}li.ny button{gap:8px;min-height:44px}#toast{pointer-events:auto}#toast button{background:none;border:0;color:#fff;font-weight:700;text-decoration:underline;margin-inline-start:10px;padding:6px 8px;min-height:0;display:inline}
+body{padding-top:env(safe-area-inset-top,0px)}.cook{padding-top:calc(16px + env(safe-area-inset-top,0px))}#toast{top:calc(14px + env(safe-area-inset-top,0px))}
+@media (display-mode:standalone){body::before{content:"";position:fixed;left:0;right:0;top:-90px;height:calc(94px + env(safe-area-inset-top,0px));background:var(--k-red);z-index:4;pointer-events:none}}
 </style>
 
 <script src="supabase.js"></script>
