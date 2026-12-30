@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <title>Knivsöder</title>
-<meta name="version" content="d95db257d8">
+<meta name="version" content="10f7e62dd3">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#e91b23">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -161,6 +161,7 @@ body{padding-top:env(safe-area-inset-top,0px)}.cook{padding-top:calc(16px + env(
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--k-red);z-index:4;pointer-events:none}
 .ing.vlj label:has(:checked)>span{opacity:1;color:var(--ink)!important;text-decoration:none!important}.vlj input:checked+span *{text-decoration:none!important}.vlj input:not(:checked)+span{color:var(--soft)}.bak{justify-content:flex-start;justify-self:start;max-width:100%}.bak span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ing li.gr{border:0;padding:14px 0 0}.ing li.gr h3{margin:0}.kop{position:sticky;bottom:calc(-26px - env(safe-area-inset-bottom,0px));background:var(--bg);display:grid;grid-template-columns:auto 1fr;gap:10px;margin:0 -20px calc(-26px - env(safe-area-inset-bottom,0px));padding:12px 20px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}.kop button:disabled{opacity:.45}
 .spar{position:fixed;z-index:3;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}.spar button{min-height:50px}
+[data-v=arkiv] header{padding-bottom:0}[data-v=arkiv] .logo{width:170px;margin-bottom:12px}[data-v=arkiv] main .form{padding-top:14px}
 </style>
 
 <script src="supabase.js"></script>
@@ -351,11 +352,11 @@ function addFiles(list){
 }
 
 /* ---------- vyer ---------- */
-const P={buy:'M4 6h11M4 11h11M4 16h6M17.5 13v8M13.5 17h8',up:'M6 14.500l6-6 6 6',ok:'M5 12.500l4.500 4.500L19 7',down:'M6 9.500l6 6 6-6',book:'M5 4.5A1.5 1.5 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500 1.500 1.500 0 0 0 6.500 21H19M9 7.500h6',cart:'M3 4h2.500l2 11h10l2-8H6.200M9 20h.01M16.500 20h.01',plus:'M12 5v14M5 12h14',back:'M15 5l-7 7 7 7',dots:'M5.500 12h.01M12 12h.01M18.500 12h.01',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.500 16.500L21 21',sort:'M8 5v14M4.500 15.500L8 19l3.500-3.500M16 19V5M12.500 8.500L16 5l3.500 3.500',rows:'M4 6h16M4 12h16M4 18h16',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',pan:'M3 10h12v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM15 11h6M6.500 6.500V5M11 6.500V5',edit:'M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z',link:'M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700L12 17',file:'M6 3h8l4 4v14H6zM14 3v4h4M9 17l2.500-3 1.500 1.500 1-1 1.500 2.500z',x:'M6 6l12 12M18 6L6 18',trash:'M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13'};
+const P={box:'M3.5 5h17v4h-17zM5.5 9v10.500h13V9M10 13h4',buy:'M4 6h11M4 11h11M4 16h6M17.5 13v8M13.5 17h8',up:'M6 14.500l6-6 6 6',ok:'M5 12.500l4.500 4.500L19 7',down:'M6 9.500l6 6 6-6',book:'M5 4.5A1.5 1.5 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500 1.500 1.500 0 0 0 6.500 21H19M9 7.500h6',cart:'M3 4h2.500l2 11h10l2-8H6.200M9 20h.01M16.500 20h.01',plus:'M12 5v14M5 12h14',back:'M15 5l-7 7 7 7',dots:'M5.500 12h.01M12 12h.01M18.500 12h.01',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.500 16.500L21 21',sort:'M8 5v14M4.500 15.500L8 19l3.500-3.500M16 19V5M12.500 8.500L16 5l3.500 3.500',rows:'M4 6h16M4 12h16M4 18h16',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',pan:'M3 10h12v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM15 11h6M6.500 6.500V5M11 6.500V5',edit:'M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z',link:'M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700L12 17',file:'M6 3h8l4 4v14H6zM14 3v4h4M9 17l2.500-3 1.500 1.500 1-1 1.500 2.500z',x:'M6 6l12 12M18 6L6 18',trash:'M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const mem=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 let books=[],sheet=null,fresh=null,origin='',part='ing',toBook=[],rowsView=mem('ks-rows')!=='0',byName=mem('ks-name')==='1';
-const route=()=>{const h=location.hash.slice(1),m=h.match(/^(r|andra|b)-([a-z0-9]+)$/);return m?{v:m[1]==='b'?'bok':m[1],id:m[2]}:h==='inkop'||h==='importera'?{v:h}:{v:'list',tab:h==='alla'?'alla':'bok'}};
+const route=()=>{const h=location.hash.slice(1),m=h.match(/^(r|andra|b)-([a-z0-9]+)$/);return m?{v:m[1]==='b'?'bok':m[1],id:m[2]}:h==='inkop'||h==='importera'||h==='arkiv'?{v:h}:{v:'list',tab:h==='alla'?'alla':'bok'}};
 const booksOf=r=>books.filter(b=>(r.books||[]).includes(b.id));
 const inBook=id=>recipes.filter(r=>id==='utan'?!booksOf(r).length:(r.books||[]).includes(id));
 const nRec=n=>n+' recept';
@@ -398,20 +399,25 @@ const vImport=()=>!formOpen&&visJobs().length?vProc():`${visJobs().length?'<div 
 <label class="drop" id="drop">Välj PDF eller skärmbilder<small>Texten läses av. Varje PDF blir ett recept. Bilder du väljer tillsammans blir ett.</small><input class="sr" type="file" id="file" multiple accept="application/pdf,image/jpeg,image/png,image/webp"></label></div>${visJobs().length?'':'<div id="jobs"></div>'}<div id="links"></div></div>`;
 
 function listItems(){const R=route(),s=q.trim().toLowerCase();let l=R.v==='bok'?inBook(R.id):recipes;l=l.filter(r=>(!cat||(cat==='*'?!r.checked:r.category===cat))&&(!s||s.split(/\s+/).every(w=>(r.title+' '+(r.origTitle||'')+' '+(r.notes||'')+' '+(r.ings||[]).map(i=>i.name).join(' ')).toLowerCase().includes(w))));return byName?[...l].sort((a,b)=>a.title.localeCompare(b.title,'sv')):l}
+let senast=mem('ks-senast')||'';
+const aktiva=()=>books.filter(x=>!x.archived),arkiv=()=>books.filter(x=>x.archived);
+const ordnade=()=>{const l=aktiva(),b=l.find(x=>x.id===senast);return b?[b,...l.filter(x=>x!==b)]:l};
+const band=(b,d)=>`<a class="band ${kb(b)}" href="#b-${b.id}" draggable="false" ${d&&b.id!=='utan'?`data-bid="${b.id}"`:''}><div class="w"><div><h3${lng(b.title)}>${esc(b.title)}</h3><small>${nRec(inBook(b.id).length)}</small></div>${art(b)}</div></a>`;
+const vArkiv=()=>`<div class="w"><div class="form" style="padding-bottom:22px"><a class="btn bak" href="#">${ic('back')}<span>Till kokböckerna</span></a><h1>Arkiv</h1><p class="soft" style="margin:0">${arkiv().length?'Recepten finns kvar under Alla recept. Öppna en kokbok för att ta fram den igen.':'Inga kokböcker är arkiverade.'}</p></div></div>${arkiv().map(b=>band(b)).join('')}`;
 function gridHtml(){
   const R=route(),W=x=>R.v==='list'?`<div class="w" style="padding-top:22px">${x}</div>`:x,c=rowsView?'rows':'grid';
   if(R.v==='list'&&!recipes.length&&!books.length)return W(`<div class="empty"><img class="art" src="lok.webp" alt="Målad lök"><h2>Här är det tomt än</h2><p class="soft">Klistra in en länk, välj en PDF eller skriv ett eget recept.</p><button class="main" data-a="add">${ic('plus')}Lägg till</button></div>`);
   if(R.v==='list'&&R.tab==='bok'&&!q.trim()){
-    const bs=byName?[...books].sort((a,b)=>a.title.localeCompare(b.title,'sv')):books,rest=inBook('utan');
+    const bs=byName?aktiva().sort((a,b)=>a.title.localeCompare(b.title,'sv')):ordnade(),rest=inBook('utan');
 const all=[...bs,...(rest.length?[{id:'utan',title:'Utan kokbok'}]:[])];
-    return`${all.map(b=>{const l=inBook(b.id);return`<a class="band ${kb(b)}" href="#b-${b.id}" draggable="false" ${b.id==='utan'?'':`data-bid="${b.id}"`}><div class="w"><div><h3${lng(b.title)}>${esc(b.title)}</h3><small>${nRec(l.length)}</small></div>${art(b)}</div></a>`}).join('')}<button class="band" data-a="newbook"><div class="w"><h3>Ny kokbok</h3>${ic('plus')}</div></button>${books.length>1&&mem('ks-drag')!=='1'?'<p class="w soft tip">Håll in en kokbok och dra för att ändra ordningen.</p>':''}<div class="back"><img class="sl" src="slogan.svg" alt="Godare mat, roligare fest."><img class="lo" src="logo.webp" alt=""></div>`}
+    return`${all.map(b=>band(b,true)).join('')}<button class="band" data-a="newbook"><div class="w"><h3>Ny kokbok</h3>${ic('plus')}</div></button>${arkiv().length?`<p class="w tip"><a href="#arkiv">Arkiverade kokböcker (${arkiv().length})</a></p>`:''}${aktiva().length>1&&mem('ks-drag')!=='1'?'<p class="w soft tip">Håll in en kokbok och dra för att ändra ordningen.</p>':''}<div class="back"><img class="sl" src="slogan.svg" alt="Godare mat, roligare fest."><img class="lo" src="logo.webp" alt=""></div>`}
   const l=listItems();
   return W(l.length?`<div class="${c}">${l.map(r=>{const c=`<a class="card" href="#r-${r.id}">${pic(r)}<div><h3>${esc(r.title)}</h3><small>${esc([r.time,r.category].filter(Boolean).join(', '))}</small>${r.checked?'':'<small class="new">Att granska</small>'}</div></a>`;return R.v==='bok'?`<div class="mv">${c}<button data-a="move" data-i="${r.id}" aria-label="Flytta ${esc(r.title)} till en kokbok">Flytta</button></div>`:c}).join('')}</div>`:R.v==='bok'&&!q&&!cat?R.id==='utan'?`<div class="empty"><h2>Allt är sorterat</h2><p class="soft">Alla recept ligger i en kokbok.</p></div>`:`<div class="empty"><h2>Kokboken är tom</h2><p class="soft">Välj bland dina recept, eller importera ett nytt med plusknappen.</p></div>`:'<p class="soft">Inga recept matchar.</p>')}
 const onBooks=()=>route().v==='list'&&route().tab==='bok';
 const findBar=()=>`<div class="find"><label>${ic('search')}<input type="search" id="q" value="${esc(q)}" placeholder="${onBooks()?'Sök recept eller ingrediens':'Sök recept'}" aria-label="Sök recept"></label><button class="ico" data-a="sort" aria-pressed="${byName}" aria-label="${byName?'Sorterat A till Ö, byt':onBooks()?'Sorterat i egen ordning, byt till A till Ö':'Sorterat nyast först, byt till A till Ö'}">${ic('sort')}</button>${onBooks()?'':`<button class="ico" data-a="view" aria-label="${rowsView?'Visa som rutor':'Visa som rader'}">${ic(rowsView?'grid':'rows')}</button>`}</div>`;
 function chips(l){const cs=CATS.filter(c=>l.some(r=>r.category===c)),n=l.some(r=>!r.checked);return cs.length+n<2?'':`<div class="chips">${[['','Alla'],...(n?[['*','Att granska']]:[]),...cs.map(c=>[c,c])].map(([v,t])=>`<button data-a="cat" data-v="${v}" aria-pressed="${cat===v}">${t}</button>`).join('')}</div>`}
 const vList=t=>`<div class="toppen"><div class="w"><div class="seg"><a href="#" ${t==='bok'?'aria-current="page"':''}>Kokböcker</a><a href="#alla" ${t==='alla'?'aria-current="page"':''}>Alla recept</a></div>${findBar()}</div></div>${t==='alla'&&chips(recipes)?`<div class="w" style="margin-bottom:-22px">${chips(recipes)}</div>`:''}<div id="grid">${gridHtml()}</div>`;
-function vBook(b){const l=inBook(b.id),real=b.id!=='utan';return`<div class="bokhead ${kb(b)}"><div class="w"><div class="bar"><a class="btn ico" href="#" aria-label="Till kokböckerna">${ic('back')}</a>${real?`<button class="ico" data-a="bookmenu" aria-label="Hantera kokboken">${ic('dots')}</button>`:''}</div><h1${lng(b.title)}>${esc(b.title)}</h1><p>${nRec(l.length)}</p>${real&&recipes.length?`<div class="row"><button data-a="pick">${ic('plus')}Välj recept</button></div>`:''}</div>${art(b)}</div><div class="w">${l.length?findBar()+chips(l):''}<div id="grid">${gridHtml()}</div></div>`}
+function vBook(b){const l=inBook(b.id),real=b.id!=='utan';return`<div class="bokhead ${kb(b)}"><div class="w"><div class="bar"><a class="btn ico" href="#${b.archived?'arkiv':''}" aria-label="${b.archived?'Till arkivet':'Till kokböckerna'}">${ic('back')}</a>${real?`<button class="ico" data-a="bookmenu" aria-label="Hantera kokboken">${ic('dots')}</button>`:''}</div><h1${lng(b.title)}>${esc(b.title)}</h1><p>${b.archived?'Arkiverad, ':''}${nRec(l.length)}</p>${real&&b.archived?'<div class="row"><button data-a="arkivera">Ta fram igen</button></div>':real&&recipes.length?`<div class="row"><button data-a="pick">${ic('plus')}Välj recept</button></div>`:''}</div>${art(b)}</div><div class="w">${l.length?findBar()+chips(l):''}<div id="grid">${gridHtml()}</div></div>`}
 
 /* Avbockade steg sparas i telefonen i tolv timmar, så att de finns kvar om skärmen släcks mitt i matlagningen. */
 let done={},showDone=false;try{done=JSON.parse(mem('ks-done')||'{}')}catch(e){}
@@ -472,10 +478,10 @@ function drawSheet(){
   $('shade')?.remove();if(!sheet)return;const s=sheet,r=recipes.find(x=>x.id===s.rid),b=books.find(x=>x.id===s.bid);let t='',h='';
   if(s.k==='add'){t='Lägg till';h=opt('golink','link','Länk eller text','Klistra in från webben eller en bildtext')+`<label class="opt" for="sheetfile"><span class="d">${ic('file')}</span><span>PDF eller skärmbilder<small>Från ReciMe eller kamerarullen</small></span><input class="sr" type="file" id="sheetfile" multiple accept="application/pdf,image/jpeg,image/png,image/webp"></label>`+opt('write','edit','Skriv själv','Börja från ett tomt recept')+opt('newbook','book','Ny kokbok','Samla recept under ett eget namn')}
   if(s.k==='name'){t=b?'Namn och färg':'Ny kokbok';h=`<div class="form" style="padding:0"><label for="booktitle">Namn<input id="booktitle" maxlength="50" value="${esc(s.text??b?.title??'')}" placeholder="Till exempel Lyxmiddag"></label><div class="swatch" role="group" aria-label="Färg">${['Blå','Grön','Orange','Rosa','Gul','Röd'].map((n,i)=>`<button class="kb kb${i}" data-a="color" data-i="${i}" aria-label="${n}" aria-pressed="${s.color===i}"></button>`).join('')}</div><button class="main" data-a="savebook">${b?'Spara':'Skapa kokbok'}</button></div>`}
-  if(s.k==='menu'){t=esc(b?.title);const bi=books.findIndex(x=>x.id===s.bid);h=opt('rename','edit','Byt namn eller färg')+(bi>0?opt('bookup','up','Flytta upp i listan'):'')+(bi<books.length-1?opt('bookdown','down','Flytta ner i listan'):'')+opt('delbook','trash',s.arm?'Tryck igen för att ta bort':'Ta bort kokboken','Recepten finns kvar under Alla recept')}
-  if(s.k==='books'){t='Lägg i kokbok';h=books.map(x=>bopt(x,'',`<input type="checkbox" id="k-${x.id}" data-bk="${x.id}" ${(r?.books||[]).includes(x.id)?'checked':''}>`)).join('')+opt('newbook','plus','Ny kokbok')}
-  if(s.k==='move'){t='Flytta till';h=`<p class="soft" style="margin:0 0 6px">${esc(r?.title)}</p>`+books.filter(x=>x.id!==s.from).map(x=>bopt(x,'moveto')).join('')+opt('newbook','plus','Ny kokbok')}
-  if(s.k==='target'){t='Lägg i kokböcker';h=books.map(x=>bopt(x,'',`<input type="checkbox" id="t-${x.id}" data-tb="${x.id}" ${toBook.includes(x.id)?'checked':''}>`)).join('')+opt('newbook','plus','Ny kokbok')}
+  if(s.k==='menu'){t=esc(b?.title);const bi=ordnade().findIndex(x=>x.id===s.bid);h=opt('rename','edit','Byt namn eller färg')+(bi>0?opt('bookup','up','Flytta upp i listan'):'')+(bi>=0&&bi<aktiva().length-1?opt('bookdown','down','Flytta ner i listan'):'')+opt('arkivera','box',b?.archived?'Ta fram igen':'Arkivera kokboken',b?.archived?'Visas på startsidan igen':'Göms från startsidan, recepten finns kvar')+opt('delbook','trash',s.arm?'Tryck igen för att ta bort':'Ta bort kokboken','Recepten finns kvar under Alla recept')}
+  if(s.k==='books'){t='Lägg i kokbok';h=books.filter(x=>!x.archived||(r?.books||[]).includes(x.id)).map(x=>bopt(x,'',`<input type="checkbox" id="k-${x.id}" data-bk="${x.id}" ${(r?.books||[]).includes(x.id)?'checked':''}>`)).join('')+opt('newbook','plus','Ny kokbok')}
+  if(s.k==='move'){t='Flytta till';h=`<p class="soft" style="margin:0 0 6px">${esc(r?.title)}</p>`+aktiva().filter(x=>x.id!==s.from).map(x=>bopt(x,'moveto')).join('')+opt('newbook','plus','Ny kokbok')}
+  if(s.k==='target'){t='Lägg i kokböcker';h=books.filter(x=>!x.archived||toBook.includes(x.id)).map(x=>bopt(x,'',`<input type="checkbox" id="t-${x.id}" data-tb="${x.id}" ${toBook.includes(x.id)?'checked':''}>`)).join('')+opt('newbook','plus','Ny kokbok')}
   if(s.k==='pick'){t='Välj recept';h=recipes.map(x=>`<label class="opt">${pic(x)}<span>${esc(x.title)}</span><input type="checkbox" id="p-${x.id}" data-rk="${x.id}" ${(x.books||[]).includes(s.bid)?'checked':''}></label>`).join('')}
   if(s.k==='buy'){if(!r)return;t='Lägg på inköpslistan';const k=factor(r),fi=r.ings.filter(i=>onList(i).length).length;let g='';
     h=`<p class="soft" style="margin:0 0 10px">Bocka ur det du redan har hemma.</p>${fi?`<p class="hint flag"><b>${fi===1?'En vara finns redan på listan':fi+' varor finns redan på listan'}</b> och är inte ibockad${fi===1?'':'e'}. Bocka i om du behöver mer, så läggs mängderna ihop.</p>`:''}<ul class="ing vlj">${r.ings.map((i,n)=>{const f=onList(i),hd=(i.group||'')!==g?(g=i.group||''):'';return`${hd?`<li class="gr"><h3>${esc(hd)}</h3></li>`:''}<li><label><input type="checkbox" id="kp${n}" data-buy="${n}" ${s.sel.has(n)?'checked':''}><span>${i.a!=null?`<b>${esc(amt(i,k))}</b> `:''}${esc(i.name)}${f.length?`<small><b>Finns redan</b>${esc([f.map(shopAmt).filter(Boolean).join(' och '),[...new Set(f.flatMap(x=>x.from||[]))].join(', ')].filter(Boolean).map((x,j)=>(j?', till ':': ')+x).join(''))}</small>`:ticks[r.id]?.has(n)?'<small>Avprickad i receptet</small>':''}</span></label></li>`}).join('')}</ul><div class="kop"><button data-a="buyall">${s.sel.size===r.ings.length?'Avmarkera alla':'Markera alla'}</button><button class="main" data-a="buy" ${s.sel.size?'':'disabled'}>${buyTxt(s.sel.size)}</button></div>`}
@@ -508,7 +514,7 @@ function render(force){
   if(drag?.on)return;
   const R=route(),{v,id}=R,key=location.hash;
   let ater=null;
-  if(key!==last){const fr=last||'';if(/^#r-/.test(fr))minne={key:fr,y:skY(),part};if(v==='inkop')backTo=/^#r-/.test(fr)?fr:'';if(v==='r'&&fr==='#inkop'&&minne?.key===key)ater=minne;delArm=showOrig=showPages=showDone=false;q=cat='';part=v==='r'&&doneOf({id,steps:{length:99}}).length?'steg':'ing';skTo(0,0);if(ater)part=ater.part;if(v!=='andra'){draft=null;fresh=null}if(v==='list'||v==='bok')origin=key.slice(1)}
+  if(key!==last){const fr=last||'';if(/^#r-/.test(fr))minne={key:fr,y:skY(),part};if(v==='inkop')backTo=/^#r-/.test(fr)?fr:'';if(v==='r'&&fr==='#inkop'&&minne?.key===key)ater=minne;delArm=showOrig=showPages=showDone=false;q=cat='';part=v==='r'&&doneOf({id,steps:{length:99}}).length?'steg':'ing';skTo(0,0);if(ater)part=ater.part;if(v!=='andra'){draft=null;fresh=null}if(v==='list'||v==='bok')origin=key.slice(1);if(v==='bok'&&id!=='utan'&&!books.find(b=>b.id===id)?.archived){senast=id;mem('ks-senast',id)}}
   const same=key===last;last=key;document.body.dataset.v=v;setTimeout(drawJobs,0);
   $('nav').innerHTML=`<div><a href="${v==='inkop'&&backRec()?backTo:'#'}" ${v==='inkop'?'':'aria-current="page"'}>${ic('book')}Recept</a><a href="#inkop" ${v==='inkop'?'aria-current="page"':''}>${ic('cart')}Inköp</a></div><button data-a="add" aria-label="Lägg till recept eller kokbok">${ic('plus')}</button>`;
   if(!ready&&v!=='importera'){app.innerHTML=`<p class="w soft" style="padding-block:32px">${esc(dbErr||'Hämtar dina recept …')}</p>`;last=null;return}
@@ -517,6 +523,7 @@ function render(force){
   if(v==='inkop'){const f=document.activeElement?.id,t=$('add')?.value;app.innerHTML=vShop();if(same&&t)$('add').value=t;if(same&&f)$(f)?.focus();return}
   if(same&&!force&&document.activeElement?.id==='q'&&$('grid')){$('grid').innerHTML=gridHtml();return}
   if(v==='list'){app.innerHTML=vList(R.tab);return}
+  if(v==='arkiv'){app.innerHTML=vArkiv();return}
   const gone=t=>{app.innerHTML=`<p class="w" style="padding-block:32px">${t} <a href="#">Till kokböckerna</a></p>`;last=null};
   if(v==='bok'){const b=id==='utan'?{id,title:'Utan kokbok'}:books.find(x=>x.id===id);return b?void(app.innerHTML=vBook(b)):gone('Kokboken finns inte längre.')}
   const r=cur();if(!r)return gone('Receptet finns inte längre.');
@@ -555,7 +562,7 @@ async function addShop(items,from){
 const cur=()=>{const id=route().id;return recipes.find(r=>r.id===id)||(fresh?.id===id?fresh:undefined)};
 const save=(r,p)=>(r===fresh?db.doc('recipes/'+r.id).set({...r,...p,id:null}):db.doc('recipes/'+r.id).update(p)).then(()=>{Object.assign(r,p);if(r===fresh&&!recipes.includes(r))recipes.unshift(r)});
 const moveRec=async(r,to,from)=>{await save(r,{books:[...new Set([...(r.books||[]).filter(x=>x!==from),to])]});render(true);toast('Flyttat till '+(books.find(b=>b.id===to)?.title||'kokboken')+'.')};
-const shiftBook=async d=>{const ids=books.map(b=>b.id),i=ids.indexOf(sheet.bid),[x]=ids.splice(i,1);ids.splice(i+d,0,x);closeSheet();await saveOrder(ids);toast('Flyttad till plats '+(i+d+1)+' av '+ids.length+'.')};
+const shiftBook=async d=>{const ids=ordnade().map(b=>b.id),i=ids.indexOf(sheet.bid),[x]=ids.splice(i,1);ids.splice(i+d,0,x);closeSheet();await saveOrder(ids);toast('Flyttad till plats '+(i+d+1)+' av '+ids.length+'.')};
 const markCook=()=>{const r=recipes.find(x=>x.id===cook.id),d=doneOf(r);if(!d.includes(cook.i))setDone(r,[...d,cook.i])};
 const ACT={
   add:()=>openSheet({k:'add'}),closesheet:closeSheet,
@@ -571,9 +578,12 @@ const ACT={
     if(s.rid){await setBook(recipes.find(r=>r.id===s.rid),id,true);openSheet({k:'books',rid:s.rid});render(true)}else{closeSheet();location.hash='b-'+id}},
   bookup:()=>shiftBook(-1),bookdown:()=>shiftBook(1),
   bookmenu:()=>openSheet({k:'menu',bid:route().id}),rename:()=>{const b=books.find(x=>x.id===sheet.bid);openSheet({k:'name',bid:b.id,color:+kb(b).slice(-1)})},
+  arkivera:async()=>{const id=sheet?.bid||route().id,b=books.find(x=>x.id===id),till=!b.archived,satt=async v=>{const o=v?{archived:true,color:+kb(books.find(x=>x.id===id)).slice(-1)}:{archived:false};await db.doc('books/'+id).update(o);Object.assign(books.find(x=>x.id===id)||{},o)};
+    if(sheet)closeSheet();await satt(till);if(!till){render(true);return toast('Kokboken visas på startsidan igen.')}
+    if(senast===id){senast='';mem('ks-senast','')}location.hash='';undo=async()=>{await satt(false);render(true);toast('Kokboken är tillbaka.')};toast('Kokboken är arkiverad.',true)},
   delbook:async()=>{if(!sheet.arm){sheet.arm=true;return drawSheet()}const id=sheet.bid;closeSheet();for(const r of inBook(id))await setBook(r,id,false);await db.doc('books/'+id).delete();books=books.filter(b=>b.id!==id);location.hash='';toast('Kokboken är borttagen. Recepten finns kvar.')},
   pick:()=>openSheet({k:'pick',bid:route().id}),inbooks:()=>openSheet({k:'books',rid:cur().id}),
-  sort:()=>{byName=!byName;mem('ks-name',byName?'1':'0');render(true);toast(byName?'Sorterat A till Ö.':onBooks()?'Din egen ordning.':'Nyast först.')},view:()=>{rowsView=!rowsView;mem('ks-rows',rowsView?'1':'0');render(true)},
+  sort:()=>{byName=!byName;mem('ks-name',byName?'1':'0');render(true);toast(byName?'Sorterat A till Ö.':onBooks()?'Senast öppnade överst, sedan din egen ordning.':'Nyast först.')},view:()=>{rowsView=!rowsView;mem('ks-rows',rowsView?'1':'0');render(true)},
   more:()=>{formOpen=true;jobs=jobs.filter(j=>j.st!=='ok');render(true);skTo(0,0);$('paste')?.focus()},
   target:()=>openSheet({k:'target'}),
   move:b=>openSheet({k:'move',rid:b.dataset.i,from:route().id}),
@@ -663,7 +673,7 @@ async function saveOrder(ids){
   const old=new Map(books.map(b=>[b.id,{order:b.order,color:b.color,c:+kb(b).slice(-1)}]));
   books=ids.map(id=>books.find(b=>b.id===id)).concat(books.filter(b=>!ids.includes(b.id)));
   books.forEach((b,i)=>{b.order=i;b.color??=old.get(b.id).c});
-  if(byName){byName=false;mem('ks-name','0')}
+  if(byName){byName=false;mem('ks-name','0')}senast='';mem('ks-senast','');
   render(true);
   await Promise.all(books.filter(b=>old.get(b.id).order!==b.order||old.get(b.id).color!==b.color).map(b=>db.doc('books/'+b.id).update({order:b.order,color:b.color})));
 }
