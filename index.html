@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <title>Knivsöder</title>
-<meta name="version" content="b5b5b30e23">
+<meta name="version" content="d95db257d8">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#e91b23">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Knivsöder">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="ikon-180.png">
@@ -49,10 +50,8 @@ nav a[aria-current]{background:var(--ink);color:var(--bg)}
 nav button{width:62px;height:62px;padding:0;background:#111;border-color:#111;color:#fff;box-shadow:var(--sh),0 0 0 2px #fff}nav button svg.i{width:28px;height:28px}
 [data-v=andra] nav{display:none}
 </style>
-<div id="yta">
 <header><div class="w"><a class="logo" href="#" aria-label="Knivsöder"><img src="logo.webp" width="900" height="409" alt="Knivsöder"></a><button id="konto" aria-label="Konto" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.5-7 8-7s8 2 8 7"/></svg></button></div></header>
 <main id="app"><p class="w soft" style="padding-block:32px">Hämtar dina recept …</p></main>
-</div>
 <a id="busy" href="#importera"></a>
 <nav id="nav" aria-label="Huvudmeny"></nav>
 <div id="toast" role="status" hidden></div>
@@ -159,8 +158,9 @@ input[type=checkbox]:checked{border-color:var(--red);background:var(--red) url("
 .tbs{display:grid}
 .ing li.ny,.steps li.ny{border:0;padding:8px 0 14px;display:block}li.ny button{gap:8px;min-height:44px}#toast{pointer-events:auto}#toast button{background:none;border:0;color:#fff;font-weight:700;text-decoration:underline;margin-inline-start:10px;padding:6px 8px;min-height:0;display:inline}
 body{padding-top:env(safe-area-inset-top,0px)}.cook{padding-top:calc(16px + env(safe-area-inset-top,0px))}#toast{top:calc(14px + env(safe-area-inset-top,0px))}
-@media (display-mode:standalone){html{background:var(--k-red);height:100%;overflow:hidden}body{height:100%;overflow:hidden}#yta{height:100%;overflow:hidden auto;-webkit-overflow-scrolling:touch}}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--k-red);z-index:4;pointer-events:none}
 .ing.vlj label:has(:checked)>span{opacity:1;color:var(--ink)!important;text-decoration:none!important}.vlj input:checked+span *{text-decoration:none!important}.vlj input:not(:checked)+span{color:var(--soft)}.bak{justify-content:flex-start;justify-self:start;max-width:100%}.bak span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ing li.gr{border:0;padding:14px 0 0}.ing li.gr h3{margin:0}.kop{position:sticky;bottom:calc(-26px - env(safe-area-inset-bottom,0px));background:var(--bg);display:grid;grid-template-columns:auto 1fr;gap:10px;margin:0 -20px calc(-26px - env(safe-area-inset-bottom,0px));padding:12px 20px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}.kop button:disabled{opacity:.45}
+.spar{position:fixed;z-index:3;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}.spar button{min-height:50px}
 </style>
 
 <script src="supabase.js"></script>
@@ -178,7 +178,7 @@ const CATS=['Förrätt','Varmrätt','Soppa','Tillbehör','Sås och röra','Bröd
 let db,assets,sample,ready=0,dbErr='';
 let mcp,links=[];
 let recipes=[],shop=[],jobs=[],running=false;
-const YTA=()=>matchMedia('(display-mode:standalone)').matches?$('yta'):window,skTo=(x,y)=>YTA().scrollTo(x,y),skBy=(x,y)=>YTA().scrollBy(x,y),skY=()=>{const e=YTA();return e===window?window.scrollY:e.scrollTop};
+const skTo=(x,y)=>window.scrollTo(x,y),skBy=(x,y)=>window.scrollBy(x,y),skY=()=>window.scrollY;
 let q='',cat='',paste='',draft=null,port={},ticks={},cook=null,showOrig=false,showPages=false,delArm=false;
 
 /* ---------- tal och mått ---------- */
@@ -450,7 +450,7 @@ ${showOrig?`<p class="hint"><b>Tryck på en rad</b> för att rätta, markera ell
 ${showPages?`<div class="pages">${(r.pages||[]).map(i=>`<img src="${blobUrl(i)}" alt="Originalsida">`).join('')}${r.source?`<p class="note" style="white-space:pre-line;overflow-wrap:anywhere">${esc(r.source)}</p>`:''}</div>`:''}</div>`}
 
 const draftOf=r=>({id:r.id,title:r.title,servings:r.servings||'',time:r.time||'',category:r.category||'Övrigt',ings:linesOf(r),steps:(r.steps||[]).join('\n\n'),notes:r.notes||''});
-function vEdit(r){if(draft?.id!==r.id)draft=draftOf(r);const d=draft,nw=r===fresh;return`<div class="w"><div class="bar"><button data-a="cancel">Avbryt</button><button class="main" data-a="save">Spara</button></div><div class="form"><h1>${nw?'Nytt recept':'Ändra recept'}</h1>
+function vEdit(r){if(draft?.id!==r.id)draft=draftOf(r);const d=draft,nw=r===fresh;return`<div class="spar"><button data-a="cancel">Avbryt</button><button class="main" data-a="save">Spara</button></div><div class="w" style="padding-top:22px"><div class="form"><h1>${nw?'Nytt recept':'Ändra recept'}</h1>
 <label for="f-title">Namn<input id="f-title" data-f="title" value="${esc(d.title)}"></label>
 <div class="two"><label for="f-servings">Portioner<input id="f-servings" data-f="servings" inputmode="decimal" value="${esc(d.servings)}"></label><label for="f-time">Tid<input id="f-time" data-f="time" value="${esc(d.time)}"></label></div>
 <label for="f-category">Kategori<select id="f-category" data-f="category">${CATS.map(c=>`<option ${c===d.category?'selected':''}>${c}</option>`).join('')}</select></label>
