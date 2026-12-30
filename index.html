@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <title>Knivsöder</title>
-<meta name="version" content="c410266cfe">
+<meta name="version" content="3b845007e6">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#e91b23">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -49,8 +49,10 @@ nav a[aria-current]{background:var(--ink);color:var(--bg)}
 nav button{width:62px;height:62px;padding:0;background:#111;border-color:#111;color:#fff;box-shadow:var(--sh),0 0 0 2px #fff}nav button svg.i{width:28px;height:28px}
 [data-v=andra] nav{display:none}
 </style>
+<div id="yta">
 <header><div class="w"><a class="logo" href="#" aria-label="Knivsöder"><img src="logo.webp" width="900" height="409" alt="Knivsöder"></a><button id="konto" aria-label="Konto" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.5-7 8-7s8 2 8 7"/></svg></button></div></header>
 <main id="app"><p class="w soft" style="padding-block:32px">Hämtar dina recept …</p></main>
+</div>
 <a id="busy" href="#importera"></a>
 <nav id="nav" aria-label="Huvudmeny"></nav>
 <div id="toast" role="status" hidden></div>
@@ -157,7 +159,7 @@ input[type=checkbox]:checked{border-color:var(--red);background:var(--red) url("
 .tbs{display:grid}
 .ing li.ny,.steps li.ny{border:0;padding:8px 0 14px;display:block}li.ny button{gap:8px;min-height:44px}#toast{pointer-events:auto}#toast button{background:none;border:0;color:#fff;font-weight:700;text-decoration:underline;margin-inline-start:10px;padding:6px 8px;min-height:0;display:inline}
 body{padding-top:env(safe-area-inset-top,0px)}.cook{padding-top:calc(16px + env(safe-area-inset-top,0px))}#toast{top:calc(14px + env(safe-area-inset-top,0px))}
-@media (display-mode:standalone){body::before{content:"";position:fixed;left:0;right:0;top:-90px;height:calc(94px + env(safe-area-inset-top,0px));background:var(--k-red);z-index:4;pointer-events:none}}
+@media (display-mode:standalone){html{background:var(--k-red);height:100%;overflow:hidden}body{height:100%;overflow:hidden}#yta{height:100%;overflow:hidden auto;-webkit-overflow-scrolling:touch}}
 </style>
 
 <script src="supabase.js"></script>
@@ -175,6 +177,7 @@ const CATS=['Förrätt','Varmrätt','Soppa','Tillbehör','Sås och röra','Bröd
 let db,assets,sample,ready=0,dbErr='';
 let mcp,links=[];
 let recipes=[],shop=[],jobs=[],running=false;
+const YTA=()=>matchMedia('(display-mode:standalone)').matches?$('yta'):window,skTo=(x,y)=>YTA().scrollTo(x,y),skBy=(x,y)=>YTA().scrollBy(x,y),skY=()=>{const e=YTA();return e===window?window.scrollY:e.scrollTop};
 let q='',cat='',paste='',draft=null,port={},ticks={},cook=null,showOrig=false,showPages=false,delArm=false;
 
 /* ---------- tal och mått ---------- */
@@ -335,7 +338,7 @@ async function runQueue(){
   }
   running=false;
 }
-const showProc=()=>{formOpen=false;if(route().v!=='importera')location.hash='importera';render(true);scrollTo(0,0)};
+const showProc=()=>{formOpen=false;if(route().v!=='importera')location.hash='importera';render(true);skTo(0,0)};
 function addFiles(list){
   const fs=[...list],pdfs=fs.filter(f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name)),imgs=fs.filter(f=>f.type.startsWith('image/')&&!pdfs.includes(f));
   for(const f of pdfs)jobs.push({name:f.name,pdf:f,st:'wait',books:toBook});
@@ -500,7 +503,7 @@ let last=null;
 function render(force){
   if(drag?.on)return;
   const R=route(),{v,id}=R,key=location.hash;
-  if(key!==last){delArm=showOrig=showPages=showDone=false;q=cat='';part=v==='r'&&doneOf({id,steps:{length:99}}).length?'steg':'ing';scrollTo(0,0);if(v!=='andra'){draft=null;fresh=null}if(v==='list'||v==='bok')origin=key.slice(1)}
+  if(key!==last){delArm=showOrig=showPages=showDone=false;q=cat='';part=v==='r'&&doneOf({id,steps:{length:99}}).length?'steg':'ing';skTo(0,0);if(v!=='andra'){draft=null;fresh=null}if(v==='list'||v==='bok')origin=key.slice(1)}
   const same=key===last;last=key;document.body.dataset.v=v;setTimeout(drawJobs,0);
   $('nav').innerHTML=`<div><a href="#" ${v==='inkop'?'':'aria-current="page"'}>${ic('book')}Recept</a><a href="#inkop" ${v==='inkop'?'aria-current="page"':''}>${ic('cart')}Inköp</a></div><button data-a="add" aria-label="Lägg till recept eller kokbok">${ic('plus')}</button>`;
   if(!ready&&v!=='importera'){app.innerHTML=`<p class="w soft" style="padding-block:32px">${esc(dbErr||'Hämtar dina recept …')}</p>`;last=null;return}
@@ -564,7 +567,7 @@ const ACT={
   delbook:async()=>{if(!sheet.arm){sheet.arm=true;return drawSheet()}const id=sheet.bid;closeSheet();for(const r of inBook(id))await setBook(r,id,false);await db.doc('books/'+id).delete();books=books.filter(b=>b.id!==id);location.hash='';toast('Kokboken är borttagen. Recepten finns kvar.')},
   pick:()=>openSheet({k:'pick',bid:route().id}),inbooks:()=>openSheet({k:'books',rid:cur().id}),
   sort:()=>{byName=!byName;mem('ks-name',byName?'1':'0');render(true);toast(byName?'Sorterat A till Ö.':onBooks()?'Din egen ordning.':'Nyast först.')},view:()=>{rowsView=!rowsView;mem('ks-rows',rowsView?'1':'0');render(true)},
-  more:()=>{formOpen=true;jobs=jobs.filter(j=>j.st!=='ok');render(true);scrollTo(0,0);$('paste')?.focus()},
+  more:()=>{formOpen=true;jobs=jobs.filter(j=>j.st!=='ok');render(true);skTo(0,0);$('paste')?.focus()},
   target:()=>openSheet({k:'target'}),
   move:b=>openSheet({k:'move',rid:b.dataset.i,from:route().id}),
   moveto:async b=>{const s=sheet;closeSheet();await moveRec(recipes.find(r=>r.id===s.rid),b.dataset.i,s.from)},
@@ -595,8 +598,8 @@ const ACT={
     setDone(r,on?d.filter(x=>x!==n):[...d,n]);
     if(on||showDone)return render(true);
     li.style.height=li.offsetHeight+'px';void li.offsetHeight;li.classList.add('ut');
-    setTimeout(()=>{if(route().id!==r.id)return;render(true);const o=document.querySelector('.steps');if(o&&o.getBoundingClientRect().top<0)scrollTo(0,scrollY+o.getBoundingClientRect().top-12)},470)},
-  showdone:()=>{showDone=!showDone;render(true)},redo:()=>{setDone(cur(),[]);showDone=false;render(true);scrollTo(0,0)},
+    setTimeout(()=>{if(route().id!==r.id)return;render(true);const o=document.querySelector('.steps');if(o&&o.getBoundingClientRect().top<0)skTo(0,skY()+o.getBoundingClientRect().top-12)},470)},
+  showdone:()=>{showDone=!showDone;render(true)},redo:()=>{setDone(cur(),[]);showDone=false;render(true);skTo(0,0)},
   part:b=>{part=b.dataset.v;render(true)},
   cat:b=>{cat=b.dataset.v;render(true)},
   paste:()=>{if(!sample)return toast('Importen kräver att du är inloggad.');paste=$('paste').value.trim();const ft=foto;const us=(paste.match(/https?:\/\/[^\s<>"]+\.[^\s<>"]+/gi)||[]).map(u=>u.replace(/[.,;:!?)\]]+$/,''));if(us.length&&paste.replace(/https?:\/\/\S+/gi,'').trim().length<250){const en=new Set(us);if(ft&&en.size>1)return toast('Ett foto kan bara höra till en länk. Ta en länk i taget.');for(const u of en)jobs.push({name:u,url:u,st:'wait',books:toBook,foto:ft});setFoto();paste='';showProc();return void runQueue()}if(paste.length<30)return toast('Klistra in hela receptet först.');jobs.push({name:paste.split('\n')[0].slice(0,60),text:paste,st:'wait',books:toBook,foto:ft});setFoto();paste='';showProc();runQueue()},
@@ -605,7 +608,7 @@ const ACT={
   avbryt:()=>{setFoto();paste='';if(active())return showProc();jobs=[];location.hash=origin},
   stopp:b=>{const j=jobs[b.dataset.i];j.av=true;jobs=jobs.filter(x=>x!==j);if(!visJobs().length)formOpen=true;render(true);toast('Importen är avbruten.')},
   nofoto:()=>setFoto(),
-  asfoto:b=>{const j=jobs[b.dataset.i];jobs=jobs.filter(x=>x!==j&&x.st!=='ok');toBook=j.books||toBook;formOpen=true;setFoto(j.imgs[0]);scrollTo(0,0);toast(paste?'Fotot är tillagt. Tryck på Importera.':'Fotot är tillagt. Klistra in receptet.')},
+  asfoto:b=>{const j=jobs[b.dataset.i];jobs=jobs.filter(x=>x!==j&&x.st!=='ok');toBook=j.books||toBook;formOpen=true;setFoto(j.imgs[0]);skTo(0,0);toast(paste?'Fotot är tillagt. Tryck på Importera.':'Fotot är tillagt. Klistra in receptet.')},
   nojob:b=>{const j=jobs[b.dataset.i];jobs=jobs.filter(x=>x!==j);if(!visJobs().length)formOpen=true;render(true)},
   retry:b=>{jobs[b.dataset.i].st='wait';drawJobs();runQueue()},
   minus:()=>{const r=cur(),p=port[r.id]||base(r);port[r.id]=p<=1?Math.max(.5,p/2):p-1;render(true)},
@@ -657,16 +660,16 @@ function dragStart(el,x,y){
   if(!el||books.length<2)return;
   drag={el,x,y,on:false,timer:setTimeout(()=>{
     const all=[...document.querySelectorAll('[data-bid]')];if(!drag||!el.isConnected)return;
-    Object.assign(drag,{on:true,all,from:all.indexOf(el),to:all.indexOf(el),h:el.offsetHeight,sy:scrollY,mid:all.map(e=>{const q=e.getBoundingClientRect();return q.top+scrollY+q.height/2})});
+    Object.assign(drag,{on:true,all,from:all.indexOf(el),to:all.indexOf(el),h:el.offsetHeight,sy:skY(),mid:all.map(e=>{const q=e.getBoundingClientRect();return q.top+skY()+q.height/2})});
     $('grid').classList.add('dra');el.classList.add('lyft');navigator.vibrate?.(12);dragMove(x,y);tick();
   },380)};
 }
-const tick=()=>{if(!drag?.on)return;const v=drag.y<100?-9:drag.y>innerHeight-130?9:0;if(v){scrollBy(0,v);dragMove(drag.x,drag.y)}requestAnimationFrame(tick)};
+const tick=()=>{if(!drag?.on)return;const v=drag.y<100?-9:drag.y>innerHeight-130?9:0;if(v){skBy(0,v);dragMove(drag.x,drag.y)}requestAnimationFrame(tick)};
 function dragMove(x,y){
   if(!drag)return;
   if(!drag.on){if(Math.hypot(x-drag.x,y-drag.y)>9){clearTimeout(drag.timer);drag=null}return}
   drag.y0??=drag.y;drag.x=x;drag.y=y;
-  const d=y-drag.y0+scrollY-drag.sy,c=drag.mid[drag.from]+d;let to=drag.from;
+  const d=y-drag.y0+skY()-drag.sy,c=drag.mid[drag.from]+d;let to=drag.from;
   drag.mid.forEach((m,i)=>{if(i<drag.from&&c<m)to=Math.min(to,i);if(i>drag.from&&c>m)to=Math.max(to,i)});
   drag.to=to;drag.el.style.transform='translateY('+d+'px) scale(1.02)';
   drag.all.forEach((e,i)=>{if(e!==drag.el)e.style.transform=i>drag.from&&i<=to?'translateY('+-drag.h+'px)':i<drag.from&&i>=to?'translateY('+drag.h+'px)':''});
