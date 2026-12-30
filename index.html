@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <title>Knivsöder</title>
-<meta name="version" content="3b845007e6">
+<meta name="version" content="5ac0aa2955">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#e91b23">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -160,6 +160,7 @@ input[type=checkbox]:checked{border-color:var(--red);background:var(--red) url("
 .ing li.ny,.steps li.ny{border:0;padding:8px 0 14px;display:block}li.ny button{gap:8px;min-height:44px}#toast{pointer-events:auto}#toast button{background:none;border:0;color:#fff;font-weight:700;text-decoration:underline;margin-inline-start:10px;padding:6px 8px;min-height:0;display:inline}
 body{padding-top:env(safe-area-inset-top,0px)}.cook{padding-top:calc(16px + env(safe-area-inset-top,0px))}#toast{top:calc(14px + env(safe-area-inset-top,0px))}
 @media (display-mode:standalone){html{background:var(--k-red);height:100%;overflow:hidden}body{height:100%;overflow:hidden}#yta{height:100%;overflow:hidden auto;-webkit-overflow-scrolling:touch}}
+.vlj input:checked+span{color:var(--ink)!important;text-decoration:none!important}.vlj input:checked+span *{text-decoration:none!important}.vlj input:not(:checked)+span{color:var(--soft)}.bak{justify-content:flex-start;justify-self:start;max-width:100%}.bak span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ing li.gr{border:0;padding:14px 0 0}.ing li.gr h3{margin:0}.kop{position:sticky;bottom:calc(-26px - env(safe-area-inset-bottom,0px));background:var(--bg);display:grid;grid-template-columns:auto 1fr;gap:10px;margin:0 -20px calc(-26px - env(safe-area-inset-bottom,0px));padding:12px 20px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}.kop button:disabled{opacity:.45}
 </style>
 
 <script src="supabase.js"></script>
@@ -350,7 +351,7 @@ function addFiles(list){
 }
 
 /* ---------- vyer ---------- */
-const P={up:'M6 14.500l6-6 6 6',ok:'M5 12.500l4.500 4.500L19 7',down:'M6 9.500l6 6 6-6',book:'M5 4.5A1.5 1.5 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500 1.500 1.500 0 0 0 6.500 21H19M9 7.500h6',cart:'M3 4h2.500l2 11h10l2-8H6.200M9 20h.01M16.500 20h.01',plus:'M12 5v14M5 12h14',back:'M15 5l-7 7 7 7',dots:'M5.500 12h.01M12 12h.01M18.500 12h.01',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.500 16.500L21 21',sort:'M8 5v14M4.500 15.500L8 19l3.500-3.500M16 19V5M12.500 8.500L16 5l3.500 3.500',rows:'M4 6h16M4 12h16M4 18h16',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',pan:'M3 10h12v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM15 11h6M6.500 6.500V5M11 6.500V5',edit:'M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z',link:'M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700L12 17',file:'M6 3h8l4 4v14H6zM14 3v4h4M9 17l2.500-3 1.500 1.500 1-1 1.500 2.500z',x:'M6 6l12 12M18 6L6 18',trash:'M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13'};
+const P={buy:'M4 6h11M4 11h11M4 16h6M17.5 13v8M13.5 17h8',up:'M6 14.500l6-6 6 6',ok:'M5 12.500l4.500 4.500L19 7',down:'M6 9.500l6 6 6-6',book:'M5 4.5A1.5 1.5 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500 1.500 1.500 0 0 0 6.500 21H19M9 7.500h6',cart:'M3 4h2.500l2 11h10l2-8H6.200M9 20h.01M16.500 20h.01',plus:'M12 5v14M5 12h14',back:'M15 5l-7 7 7 7',dots:'M5.500 12h.01M12 12h.01M18.500 12h.01',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.500 16.500L21 21',sort:'M8 5v14M4.500 15.500L8 19l3.500-3.500M16 19V5M12.500 8.500L16 5l3.500 3.500',rows:'M4 6h16M4 12h16M4 18h16',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',pan:'M3 10h12v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM15 11h6M6.500 6.500V5M11 6.500V5',edit:'M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z',link:'M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700L12 17',file:'M6 3h8l4 4v14H6zM14 3v4h4M9 17l2.500-3 1.500 1.500 1-1 1.500 2.500z',x:'M6 6l12 12M18 6L6 18',trash:'M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const mem=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 let books=[],sheet=null,fresh=null,origin='',part='ing',toBook=[],rowsView=mem('ks-rows')!=='0',byName=mem('ks-name')==='1';
@@ -439,7 +440,7 @@ function ingHtml(r,k){let g='',h='';for(const [n,i] of (r.ings||[]).entries()){i
   h+=showOrig?`<li>${rowBtn('i',n,tx,i.orig,i.flag)}</li>`:`<li><label class="${i.flag?'flag':''}"><input type="checkbox" id="t${n}" data-t="${n}" ${ticks[r.id]?.has(n)?'checked':''}><span>${tx}${i.flag?MARK:''}</span></label></li>`}if(showOrig)h+=addBtn('i',(r.ings||[]).length,g);return`<ul class="ing">${h}</ul>`}
 function vRec(r){const k=factor(r),p=port[r.id]||base(r),os=showOrig?origSteps(r):[],dn=doneOf(r),nf=(r.ings||[]).filter(i=>i.flag).length+(r.sflags||[]).length,bs=booksOf(r),web=/^https?:\/\//i.test(r.url||'');return`<div class="hero">${r.photo?`<img src="${blobUrl(r.photo)}" alt="${esc(r.title)}">`:''}<div class="${r.photo?'':'w '}bar" style="${r.photo?'':'position:static;'}${r.photo?'padding-inline:18px':''}"><a class="btn ico" href="#${origin}" aria-label="Tillbaka">${ic('back')}</a><a class="btn ico" href="#andra-${r.id}" aria-label="Ändra receptet">${ic('edit')}</a></div></div>
 <div class="w recipe" ${r.photo?'':'style="padding-top:0"'}><h1>${esc(r.title)}</h1><p class="soft">${[r.time,r.category].filter(Boolean).map(esc).join(', ')}</p>${bs.length?`<div class="row tags">${bs.map(b=>`<a class="${kb(b)}" href="#b-${b.id}">${esc(b.title)}</a>`).join('')}</div>`:''}
-<div class="acts"><button class="main" data-a="cook" ${r.steps?.length?'':'disabled'}>${ic('pan')}Laga</button><button data-a="shop">${ic('cart')}Inköp</button><button data-a="inbooks">${ic('book')}Kokbok</button>${web&&!r.photo?`<button data-a="webphoto">${ic('file')}<span>Hämta foto</span></button>`:''}</div>
+<div class="acts"><button class="main" data-a="cook" ${r.steps?.length?'':'disabled'}>${ic('pan')}Laga</button><button data-a="shop" aria-label="Lägg ingredienser på inköpslistan">${ic('buy')}Handla</button><button data-a="inbooks">${ic('book')}Kokbok</button>${web&&!r.photo?`<button data-a="webphoto">${ic('file')}<span>Hämta foto</span></button>`:''}</div>
 ${r.checked?'':`<div class="note"><p><b>Nyimporterat.</b> Jämför gärna med originalet innan du litar på det.</p>${(r.warnings||[]).map(w=>`<p>${esc(w)}</p>`).join('')}<div class="row"><button data-a="orig">${showOrig?'Avsluta granskning':'Granska och rätta'}</button><button data-a="ok">Ser rätt ut</button></div></div>`}
 ${showOrig?`<p class="hint"><b>Tryck på en rad</b> för att rätta, markera eller ta bort den. Originalet står under.</p><button class="rv ttl" data-a="row" data-k="t" data-n="0"><span>${esc(r.title)}${r.origTitle?`<small class="or">${esc(r.origTitle)}</small>`:''}</span>${ic('edit')}</button>`:nf?`<p class="hint flag"><b>${nf===1?'En rad är markerad':nf+' rader är markerade'}</b> och behöver kollas.</p>`:''}
 <p id="wake" class="soft" role="status"></p>
@@ -476,13 +477,15 @@ function drawSheet(){
   if(s.k==='move'){t='Flytta till';h=`<p class="soft" style="margin:0 0 6px">${esc(r?.title)}</p>`+books.filter(x=>x.id!==s.from).map(x=>bopt(x,'moveto')).join('')+opt('newbook','plus','Ny kokbok')}
   if(s.k==='target'){t='Lägg i kokböcker';h=books.map(x=>bopt(x,'',`<input type="checkbox" id="t-${x.id}" data-tb="${x.id}" ${toBook.includes(x.id)?'checked':''}>`)).join('')+opt('newbook','plus','Ny kokbok')}
   if(s.k==='pick'){t='Välj recept';h=recipes.map(x=>`<label class="opt">${pic(x)}<span>${esc(x.title)}</span><input type="checkbox" id="p-${x.id}" data-rk="${x.id}" ${(x.books||[]).includes(s.bid)?'checked':''}></label>`).join('')}
+  if(s.k==='buy'){if(!r)return;t='Lägg på inköpslistan';const k=factor(r),fi=r.ings.filter(i=>onList(i).length).length;let g='';
+    h=`<p class="soft" style="margin:0 0 10px">Bocka ur det du redan har hemma.</p>${fi?`<p class="hint flag"><b>${fi===1?'En vara finns redan på listan':fi+' varor finns redan på listan'}</b> och är inte ibockad${fi===1?'':'e'}. Bocka i om du behöver mer, så läggs mängderna ihop.</p>`:''}<ul class="ing vlj">${r.ings.map((i,n)=>{const f=onList(i),hd=(i.group||'')!==g?(g=i.group||''):'';return`${hd?`<li class="gr"><h3>${esc(hd)}</h3></li>`:''}<li><label><input type="checkbox" id="kp${n}" data-buy="${n}" ${s.sel.has(n)?'checked':''}><span>${i.a!=null?`<b>${esc(amt(i,k))}</b> `:''}${esc(i.name)}${f.length?`<small><b>Finns redan</b>${esc([f.map(shopAmt).filter(Boolean).join(' och '),[...new Set(f.flatMap(x=>x.from||[]))].join(', ')].filter(Boolean).map((x,j)=>(j?', till ':': ')+x).join(''))}</small>`:ticks[r.id]?.has(n)?'<small>Avprickad i receptet</small>':''}</span></label></li>`}).join('')}</ul><div class="kop"><button data-a="buyall">${s.sel.size===r.ings.length?'Avmarkera alla':'Markera alla'}</button><button class="main" data-a="buy" ${s.sel.size?'':'disabled'}>${buyTxt(s.sel.size)}</button></div>`}
   if(s.k==='row'&&s.add){if(!r)return;const i=s.kind==='i';t=i?'Lägg till ingrediens':'Lägg till steg';h=`<div class="form" style="padding:0">${s.group?`<p class="soft" style="margin:0">Under ${esc(s.group)}</p>`:!i&&s.n<r.steps.length?`<p class="soft" style="margin:0">Mellan steg ${s.n} och ${s.n+1}</p>`:''}<label for="rowtext">${i?'Mängd och ingrediens<small>En per rad om du vill lägga till flera.</small>':'Beskrivning'}<textarea id="rowtext" rows="${i?2:5}" placeholder="${i?'2 dl vetemjöl':''}">${esc(s.text||'')}</textarea></label><button class="main" data-a="saverow">Lägg till</button>${i?'':'<small class="soft">Skriv {{2 dl}} om en mängd ska ändras med portionerna.</small>'}</div>`}
   else if(s.k==='row'){if(!r)return;const c=rowOf(r,s);t=s.kind==='t'?'Rätta namnet':s.kind==='i'?'Rätta ingrediensen':'Rätta steg '+(s.n+1);h=`<div class="form" style="padding:0">${c.orig?`<p class="orig">${esc(c.orig)}</p>`:''}<label for="rowtext">På svenska<textarea id="rowtext" rows="${s.kind==='s'?5:2}">${esc(s.text??c.text)}</textarea></label><div class="two"><button data-a="suggest">Ny översättning</button><button class="main" data-a="saverow">Spara</button></div>${s.kind==='t'?'':`<button data-a="flag">${c.flag?'Ta bort markeringen':'Markera för att kolla senare'}</button>${s.kind==='s'?'<button data-a="addafter">Lägg till ett steg efter</button>':''}<button data-a="delrow" style="color:var(--red)">${ic('trash')}${s.kind==='i'?'Ta bort ingrediensen':'Ta bort steget'}</button>`}${s.kind==='s'?'<small class="soft">Mängder inom {{ }} skalas med portionerna.</small>':''}</div>`}
   const d=document.createElement('div');d.className='shade'+(s.k==='name'||s.k==='row'?' topp':'');d.id='shade';d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${t}"><div class="top"><h2>${t}</h2><button class="ico" data-a="closesheet" aria-label="Stäng">${ic('x')}</button></div>${h}${s.k==='pick'||s.k==='books'||s.k==='target'?'<button class="main" style="width:100%;margin-top:14px" data-a="closesheet">Klar</button>':''}</div>`;
   d.onclick=e=>{if(e.target===d)closeSheet()};document.body.append(d)}
 
 const shopAmt=s=>{let a=s.a,u=s.unit;if(a==null)return'';if(u==='g'&&a>=1000){a/=1000;u='kg'}if(u==='ml'){if(a>=1000){a/=1000;u='l'}else if(a>=50){a/=100;u='dl'}}return[fmt(a,u),u].filter(Boolean).join(' ')+(s.plus?' + lite till':'')};
-function vShop(){const l=[...shop].sort((a,b)=>(a.done-b.done)||a.name.localeCompare(b.name,'sv'));return`<div class="w"><div class="form"><h1>Inköp</h1><div class="row" style="flex-wrap:nowrap"><input id="add" placeholder="Till exempel 2 dl grädde" aria-label="Lägg till vara"><button class="main" data-a="addshop" style="flex:none">Lägg till</button></div>${l.length?'':'<div class="empty" style="background:var(--k-blue);color:#fff"><img class="art" src="frukt.webp" alt="Målat äpple"><h2>Listan är tom</h2><p>Öppna ett recept och tryck på Inköp, så läggs lika varor ihop.</p></div>'}<ul class="ing">${l.map(s=>`<li><label><input type="checkbox" id="s-${s.id}" data-s="${s.id}" ${s.done?'checked':''}><span>${shopAmt(s)?`<b>${esc(shopAmt(s))}</b> `:''}${esc(s.name)}${s.from?.length?`<small>${esc(s.from.join(', '))}</small>`:''}</span></label></li>`).join('')}</ul>${l.length?`<div class="row"><button data-a="clear">Rensa avprickade</button><button data-a="copyshop">Kopiera listan</button></div>`:''}</div></div>`}
+function vShop(){const l=[...shop].sort((a,b)=>(a.done-b.done)||a.name.localeCompare(b.name,'sv'));const br=backRec();return`<div class="w"><div class="form">${br?`<a class="btn bak" href="${backTo}">${ic('back')}<span>Tillbaka till ${esc(br.title)}</span></a>`:''}<h1>Inköp</h1><div class="row" style="flex-wrap:nowrap"><input id="add" placeholder="Till exempel 2 dl grädde" aria-label="Lägg till vara"><button class="main" data-a="addshop" style="flex:none">Lägg till</button></div>${l.length?'':'<div class="empty" style="background:var(--k-blue);color:#fff"><img class="art" src="frukt.webp" alt="Målat äpple"><h2>Listan är tom</h2><p>Öppna ett recept och tryck på Handla, så väljer du vad som ska med. Lika varor läggs ihop.</p></div>'}<ul class="ing">${l.map(s=>`<li><label><input type="checkbox" id="s-${s.id}" data-s="${s.id}" ${s.done?'checked':''}><span>${shopAmt(s)?`<b>${esc(shopAmt(s))}</b> `:''}${esc(s.name)}${s.from?.length?`<small>${esc(s.from.join(', '))}</small>`:''}</span></label></li>`).join('')}</ul>${l.length?`<div class="row"><button data-a="clear">Rensa avprickade</button><button data-a="copyshop">Kopiera listan</button><button data-a="wipe" style="color:var(--red)">${ic('trash')}Radera allt</button></div>`:''}</div></div>`}
 
 function drawCook(){$('cook')?.remove();if(!cook)return;const r=recipes.find(x=>x.id===cook.id);if(!r)return cook=null;const k=factor(r),n=r.steps.length,d=document.createElement('div');d.className='cook';d.id='cook';d.setAttribute('role','dialog');d.setAttribute('aria-label','Laga '+r.title);
   d.innerHTML=`<div class="row"><b style="flex:1">${esc(r.title)}</b><button data-a="cooking" style="flex:none">Ingredienser</button><button data-a="cookx" style="flex:none">Stäng</button></div>${cook.ing?`<div class="ingl">${r.ings.map(i=>`<div><b>${esc(amt(i,k))}</b> ${esc(i.name)}${i.note?', '+esc(i.note):''}</div>`).join('')}</div>`:''}<div class="txt"><small>Steg ${cook.i+1} av ${n}</small><div>${scaleStep(r.steps[cook.i],k)}</div></div><div class="two"><button data-a="prev" ${cook.i?'':'disabled'}>Tillbaka</button><button class="main" data-a="${cook.i<n-1?'next':'cookok'}">${cook.i<n-1?'Nästa':'Klar'}</button></div>`;document.body.append(d)}
@@ -499,13 +502,15 @@ function openCrop(r,i){
 }
 async function setPhoto(r,blob){const old=r.photo,id=blob?(await assets.upload(blob)).id:null;await db.doc('recipes/'+r.id).update({photo:id});r.photo=id;if(old)assets.delete(old).catch(()=>{});render(true);toast(blob?'Fotot är bytt.':'Fotot är borttaget.')}
 
-let last=null;
+let last=null,backTo='',minne=null;
+const backRec=()=>backTo&&recipes.find(x=>'#r-'+x.id===backTo);
 function render(force){
   if(drag?.on)return;
   const R=route(),{v,id}=R,key=location.hash;
-  if(key!==last){delArm=showOrig=showPages=showDone=false;q=cat='';part=v==='r'&&doneOf({id,steps:{length:99}}).length?'steg':'ing';skTo(0,0);if(v!=='andra'){draft=null;fresh=null}if(v==='list'||v==='bok')origin=key.slice(1)}
+  let ater=null;
+  if(key!==last){const fr=last||'';if(/^#r-/.test(fr))minne={key:fr,y:skY(),part};if(v==='inkop')backTo=/^#r-/.test(fr)?fr:'';if(v==='r'&&fr==='#inkop'&&minne?.key===key)ater=minne;delArm=showOrig=showPages=showDone=false;q=cat='';part=v==='r'&&doneOf({id,steps:{length:99}}).length?'steg':'ing';skTo(0,0);if(ater)part=ater.part;if(v!=='andra'){draft=null;fresh=null}if(v==='list'||v==='bok')origin=key.slice(1)}
   const same=key===last;last=key;document.body.dataset.v=v;setTimeout(drawJobs,0);
-  $('nav').innerHTML=`<div><a href="#" ${v==='inkop'?'':'aria-current="page"'}>${ic('book')}Recept</a><a href="#inkop" ${v==='inkop'?'aria-current="page"':''}>${ic('cart')}Inköp</a></div><button data-a="add" aria-label="Lägg till recept eller kokbok">${ic('plus')}</button>`;
+  $('nav').innerHTML=`<div><a href="${v==='inkop'&&backRec()?backTo:'#'}" ${v==='inkop'?'':'aria-current="page"'}>${ic('book')}Recept</a><a href="#inkop" ${v==='inkop'?'aria-current="page"':''}>${ic('cart')}Inköp</a></div><button data-a="add" aria-label="Lägg till recept eller kokbok">${ic('plus')}</button>`;
   if(!ready&&v!=='importera'){app.innerHTML=`<p class="w soft" style="padding-block:32px">${esc(dbErr||'Hämtar dina recept …')}</p>`;last=null;return}
   if(same&&!force&&v==='andra')return;
   if(v==='importera'){if(same&&!force&&$('jobs'))return drawJobs();app.innerHTML=vImport();drawJobs();return}
@@ -515,7 +520,7 @@ function render(force){
   const gone=t=>{app.innerHTML=`<p class="w" style="padding-block:32px">${t} <a href="#">Till kokböckerna</a></p>`;last=null};
   if(v==='bok'){const b=id==='utan'?{id,title:'Utan kokbok'}:books.find(x=>x.id===id);return b?void(app.innerHTML=vBook(b)):gone('Kokboken finns inte längre.')}
   const r=cur();if(!r)return gone('Receptet finns inte längre.');
-  app.innerHTML=v==='r'?vRec(r):vEdit(r);
+  app.innerHTML=v==='r'?vRec(r):vEdit(r);if(ater)skTo(0,ater.y);
   wake();
 }
 /* Håll skärmen tänd medan ett recept är öppet, där webbläsaren och ramen tillåter det. */
@@ -530,12 +535,14 @@ async function wake(){
 }
 document.addEventListener('visibilitychange',wake);
 document.addEventListener('click',()=>{if(!wl)setTimeout(wake,0)});
-let tt;function toast(s,u){const t=$('toast');t.textContent=s;if(u)t.insertAdjacentHTML('beforeend','<button data-a="undo">Ångra</button>');t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,u?8000:3500)}
+let tt;function toast(s,u){const t=$('toast');t.textContent=s;if(u)t.insertAdjacentHTML('beforeend',`<button data-a="${u[0]||'undo'}">${u[1]||'Ångra'}</button>`);t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,u?8000:3500)}
 const copy=(t)=>navigator.clipboard.writeText(t).then(()=>toast('Kopierat.'),()=>toast('Kopieringen tilläts inte här.'));
 
 /* ---------- inköp ---------- */
 const TO={kg:['g',1000],g:['g',1],l:['ml',1000],dl:['ml',100],cl:['ml',10],ml:['ml',1]};
 const hash=s=>{let a=5381,b=52711;for(const c of s){const n=c.codePointAt(0);a=(a*33^n)>>>0;b=(b*31+n)>>>0}return a.toString(36)+b.toString(36)};
+const onList=i=>shop.filter(x=>!x.done&&x.name.trim().toLowerCase()===i.name.trim().toLowerCase());
+const buyTxt=n=>n?n===1?'Lägg till 1 vara':'Lägg till '+n+' varor':'Inga varor valda';
 async function addShop(items,from){
   const m={};
   for(const i of items){const t=TO[i.unit],u=i.a==null?'':t?t[0]:i.unit||'',a=i.a==null?null:(i.b||i.a)*(t?t[1]:1),id=hash(i.name.toLowerCase()+'|'+(i.a==null?'?':u));
@@ -616,7 +623,11 @@ const ACT={
   orig:()=>{showOrig=!showOrig;render(true)},pages:()=>{showPages=!showPages;render(true)},
   ok:async()=>{await save(cur(),{checked:true,warnings:[]});render(true)},
   cook:()=>{const r=cur(),d=doneOf(r),i=r.steps.findIndex((_,n)=>!d.includes(n));cook={id:r.id,i:Math.max(0,i)};drawCook()},cookx:()=>{cook=null;drawCook();render(true)},cookok:()=>{markCook();cook=null;drawCook();part='steg';render(true)},next:()=>{markCook();cook.i++;drawCook()},prev:()=>{cook.i--;drawCook()},cooking:()=>{cook.ing=!cook.ing;drawCook()},
-  shop:async()=>{const r=cur(),k=factor(r),t=ticks[r.id],l=r.ings.filter((_,n)=>!t?.has(n)).map(i=>({...i,a:i.a==null?null:i.a*k,b:i.b?i.b*k:null}));await addShop(l,r.title);toast(l.length+(l.length===1?' vara':' varor')+' på inköpslistan'+(t?.size?', avprickade hoppades över.':'.'))},
+  shop:()=>{const r=cur(),t=ticks[r.id];if(!r.ings?.length)return toast('Receptet har inga ingredienser än.');openSheet({k:'buy',rid:r.id,sel:new Set(r.ings.map((_,n)=>n).filter(n=>!t?.has(n)&&!onList(r.ings[n]).length))})},
+  buyall:()=>{const s=sheet,r=recipes.find(x=>x.id===s.rid);s.sel=new Set(s.sel.size===r.ings.length?[]:r.ings.keys());drawSheet()},
+  buy:async b=>{const s=sheet,r=recipes.find(x=>x.id===s.rid),k=factor(r),l=r.ings.filter((_,n)=>s.sel.has(n)).map(i=>({...i,a:i.a==null?null:i.a*k,b:i.b?i.b*k:null}));if(!l.length)return;b.disabled=true;try{await addShop(l,r.title)}catch(e){b.disabled=false;throw e}closeSheet();toast(l.length===1?'Varan är tillagd.':l.length+' varor är tillagda.',['golist','Visa listan'])},
+  golist:()=>{$('toast').hidden=true;location.hash='inkop'},
+  wipe:async()=>{const old=shop.map(x=>({...x}));await Promise.all(old.map(x=>db.doc('shopping/'+x.id).delete()));undo=async()=>{await Promise.all(old.map(({id,...o})=>db.doc('shopping/'+id).set(o)));toast('Listan är tillbaka.')};toast('Inköpslistan är raderad.',true)},
   copy:()=>{const r=cur(),k=factor(r);let g='';copy(r.title+(r.servings?'\n'+fmt(port[r.id]||base(r))+' portioner':'')+'\n\n'+r.ings.map(i=>((i.group||'')!==g?(g=i.group||'',g?'\n'+g+'\n':''):'')+[amt(i,k),i.name].filter(Boolean).join(' ')+(i.note?', '+i.note:'')).join('\n')+'\n\n'+r.steps.map((s,n)=>n+1+'. '+plainStep(s,k)).join('\n')+(r.notes?'\n\n'+r.notes:''))},
   save:async()=>{const r=cur(),d=draft;if(!d.title.trim())return toast('Receptet behöver ett namn.');await save(r,{title:d.title.trim(),servings:num(String(d.servings)),time:d.time.trim(),category:d.category,ings:parseLines(d.ings,r.ings),...(st=>st.join('|')===(r.steps||[]).join('|')?{}:{steps:st,origSteps:st.length===r.steps?.length?origSteps(r):[],sflags:st.length===r.steps?.length?r.sflags||[]:[]})(d.steps.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean)),notes:d.notes.trim()});delete port[r.id];delete ticks[r.id];setDone(r,[]);draft=null;location.hash='r-'+r.id;toast('Sparat.')},
   cancel:()=>{const r=cur(),n=r===fresh;draft=null;location.hash=n?origin:'r-'+r.id},
@@ -628,6 +639,7 @@ const ACT={
   copyshop:()=>copy(shop.filter(s=>!s.done).map(s=>[shopAmt(s),s.name].filter(Boolean).join(' ')).join('\n')),
 };
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;if(!db&&!['cat','paste','closesheet','sort','view','target','settarget'].includes(b.dataset.a))return toast('Sparade recept går inte att nå just nu.');try{await ACT[b.dataset.a](b)}catch(x){toast('Det gick inte att spara. Försök igen.')}});
+document.addEventListener('change',e=>{const n=e.target.dataset?.buy;if(n==null||!sheet?.sel)return;e.target.checked?sheet.sel.add(+n):sheet.sel.delete(+n);const b=document.querySelector('[data-a=buy]'),z=sheet.sel.size;b.textContent=buyTxt(z);b.disabled=!z;document.querySelector('[data-a=buyall]').textContent=z===document.querySelectorAll('[data-buy]').length?'Avmarkera alla':'Markera alla'});
 document.addEventListener('change',e=>{const i=e.target.dataset?.tb;if(!i)return;toBook=e.target.checked?[...toBook,i]:toBook.filter(x=>x!==i);render(true)});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value;$('grid').innerHTML=gridHtml()}else if(t.id==='paste')paste=t.value;else if((t.id==='booktitle'||t.id==='rowtext')&&sheet)sheet.text=t.value;else if(t.dataset.f&&draft)draft[t.dataset.f]=t.value});
 document.addEventListener('change',async e=>{const t=e.target;try{
