@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <title>Knivsöder</title>
-<meta name="version" content="b33209c094">
+<meta name="version" content="37965d47f7">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#e91b23">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -164,6 +164,8 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 [data-v=arkiv] header{padding-bottom:0}[data-v=arkiv] .logo{width:170px;margin-bottom:12px}[data-v=arkiv] main .form{padding-top:14px}
 .steps li{position:relative}.vis{border:0;background:none;color:var(--red);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:6px 0;min-height:44px}.steps .vis{position:absolute;right:0;top:10px}.steps li.done .vis{display:none}.sr0{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.cook .vis{background:none;color:#111;font-size:16px}
 .shade:not(.topp) .sheet .top{position:sticky;top:-20px;z-index:2;background:var(--bg);margin:-20px -20px 0;padding:20px 20px 12px}.lag .sheet{max-height:62vh}.si li{padding:11px 0}.si small{display:block;color:var(--soft)}
+.hero .bar{min-height:72px}.hero .bar>:last-child{margin-inline-start:auto}.hero .bar .flyt{position:fixed;z-index:3;left:18px;top:calc(14px + env(safe-area-inset-top,0px));box-shadow:0 2px 12px #0004}
+@media(min-width:760px){.hero .bar .flyt{left:calc(max(0px,(100vw - 1080px)/2) + max(18px,4vw) + 16px)}}
 </style>
 
 <script src="supabase.js"></script>
@@ -446,7 +448,7 @@ const addBtn=(k,n,g)=>`<li class="ny"><button data-a="addrow" data-k="${k}" data
 function ingHtml(r,k){let g='',h='';for(const [n,i] of (r.ings||[]).entries()){if((i.group||'')!==g){if(showOrig&&n)h+=addBtn('i',n,g);g=i.group||'';if(g)h+=`</ul><h3>${esc(g)}</h3><ul class="ing">`}
   const tx=`${i.a!=null?`<b>${esc(amt(i,k))}</b> `:''}${esc(i.name)}${i.note?`<small>${esc(i.note)}</small>`:''}`;
   h+=showOrig?`<li>${rowBtn('i',n,tx,i.orig,i.flag)}</li>`:`<li><label class="${i.flag?'flag':''}"><input type="checkbox" id="t${n}" data-t="${n}" ${ticks[r.id]?.has(n)?'checked':''}><span>${tx}${i.flag?MARK:''}</span></label></li>`}if(showOrig)h+=addBtn('i',(r.ings||[]).length,g);return`<ul class="ing">${h}</ul>`}
-function vRec(r){const k=factor(r),p=port[r.id]||base(r),os=showOrig?origSteps(r):[],dn=doneOf(r),nf=(r.ings||[]).filter(i=>i.flag).length+(r.sflags||[]).length,bs=booksOf(r),web=/^https?:\/\//i.test(r.url||'');return`<div class="hero">${r.photo?`<img src="${blobUrl(r.photo)}" alt="${esc(r.title)}">`:''}<div class="${r.photo?'':'w '}bar" style="${r.photo?'':'position:static;'}${r.photo?'padding-inline:18px':''}"><a class="btn ico" href="#${origin}" aria-label="Tillbaka">${ic('back')}</a><a class="btn ico" href="#andra-${r.id}" aria-label="Ändra receptet">${ic('edit')}</a></div></div>
+function vRec(r){const k=factor(r),p=port[r.id]||base(r),os=showOrig?origSteps(r):[],dn=doneOf(r),nf=(r.ings||[]).filter(i=>i.flag).length+(r.sflags||[]).length,bs=booksOf(r),web=/^https?:\/\//i.test(r.url||'');return`<div class="hero">${r.photo?`<img src="${blobUrl(r.photo)}" alt="${esc(r.title)}">`:''}<div class="${r.photo?'':'w '}bar" style="${r.photo?'':'position:static;'}${r.photo?'padding-inline:18px':''}"><a class="btn ico flyt" href="#${origin}" aria-label="Tillbaka">${ic('back')}</a><a class="btn ico" href="#andra-${r.id}" aria-label="Ändra receptet">${ic('edit')}</a></div></div>
 <div class="w recipe" ${r.photo?'':'style="padding-top:0"'}><h1>${esc(r.title)}</h1><p class="soft">${[r.time,r.category].filter(Boolean).map(esc).join(', ')}</p>${bs.length?`<div class="row tags">${bs.map(b=>`<a class="${kb(b)}" href="#b-${b.id}">${esc(b.title)}</a>`).join('')}</div>`:''}
 <div class="acts"><button class="main" data-a="cook" ${r.steps?.length?'':'disabled'}>${ic('pan')}Laga</button><button data-a="shop" aria-label="Lägg ingredienser på inköpslistan">${ic('buy')}Handla</button><button data-a="inbooks">${ic('book')}Kokbok</button>${web&&!r.photo?`<button data-a="webphoto">${ic('file')}<span>Hämta foto</span></button>`:''}</div>
 ${r.checked?'':`<div class="note"><p><b>Nyimporterat.</b> Jämför gärna med originalet innan du litar på det.</p>${(r.warnings||[]).map(w=>`<p>${esc(w)}</p>`).join('')}<div class="row"><button data-a="orig">${showOrig?'Avsluta granskning':'Granska och rätta'}</button><button data-a="ok">Ser rätt ut</button></div></div>`}
