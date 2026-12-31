@@ -66,7 +66,7 @@ async function nyVersion(){
   try{
     const r=await fetch('./?v='+Date.now(),{cache:'no-store'}),v=r.ok&&(await r.text()).match(/<meta name="version" content="([^"]+)"/)?.[1];
     if(!v||v===minVersion||sessionStorage.getItem('ks-ny')===v)return;
-    const upptagen=document.querySelector('.shade,.cook,#login,.jb')||document.body.classList.contains('bz')||[...document.querySelectorAll('input:not([type=file]),textarea')].some(e=>e.value.trim());
+    const upptagen=document.querySelector('.shade,.cook,.crop,#login,.jb')||document.body.classList.contains('bz')||[...document.querySelectorAll('input:not([type=file]),textarea')].some(e=>e.value.trim());
     if(upptagen)return;
     sessionStorage.setItem('ks-ny',v);await fetch(location.pathname,{cache:'reload'});location.reload();
   }catch(e){}

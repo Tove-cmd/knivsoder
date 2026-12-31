@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <title>Knivsöder</title>
-<meta name="version" content="c5219f36b4">
+<meta name="version" content="b33209c094">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#e91b23">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -142,8 +142,8 @@ input[type=checkbox]:checked{border-color:var(--red);background:var(--red) url("
 .cook{position:fixed;inset:0;background:var(--k-yellow);color:#0b0b0b;z-index:5;display:flex;flex-direction:column;overflow:auto;padding:16px max(18px,5vw) 24px}
 .cook .txt{flex:1;display:grid;align-content:center;font-size:clamp(25px,5vw,42px);line-height:1.3;font-weight:500;padding:20px 0;max-width:24em}.cook .txt small{font:900 24px var(--serif)}.cook button{background:#fff;border-color:transparent;color:#111}.cook button.main{background:#111;color:#fff}.cook .two button{min-height:56px}
 .cook .ingl{background:#fff;padding:14px 18px;margin-top:12px}
-.crop{position:fixed;inset:0;background:#171315;color:#fff;z-index:6;overflow:auto;padding:16px}.crop button{background:none;border-color:#fff}.crop button.main{background:#d42027}.crop .img{position:relative;touch-action:none;margin:14px auto;max-width:700px;cursor:crosshair}
-.crop img{width:100%;display:block;user-select:none;pointer-events:none}.crop i{position:absolute;border:3px solid #fff;box-shadow:0 0 0 1px #000,inset 0 0 0 999px #ffffff33}
+.crop{position:fixed;inset:0;background:#171315;color:#fff;z-index:8;display:flex;flex-direction:column;align-items:center;gap:14px;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:contain}.crop p{margin:0;width:100%;max-width:700px;font-size:15px}.crop p b{font-size:18px}.crop button{background:none;border-color:#fff;color:#fff;min-height:52px}.crop button.main{background:#d42027;border-color:#d42027}.crop .two{width:100%;max-width:700px;flex:none}
+.crop .img{position:relative;flex:0 1 auto;min-height:0;margin:auto;overflow:hidden;cursor:move;display:flex}.crop img{display:block;max-width:100%;max-height:calc(100dvh - 210px);width:auto;height:auto;pointer-events:none;-webkit-touch-callout:none}.crop i{position:absolute;border:2px solid #fff;box-shadow:0 0 0 2000px #000a;pointer-events:none}.crop u{position:absolute;width:26px;height:26px;border:0 solid #fff}.crop u:nth-child(1){left:-2px;top:-2px;border-width:6px 0 0 6px}.crop u:nth-child(2){right:-2px;top:-2px;border-width:6px 6px 0 0}.crop u:nth-child(3){left:-2px;bottom:-2px;border-width:0 0 6px 6px}.crop u:nth-child(4){right:-2px;bottom:-2px;border-width:0 6px 6px 0}
 .shade{position:fixed;inset:0;z-index:7;background:#1008;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--bg);width:100%;max-width:520px;max-height:86vh;overflow:auto;padding:20px 20px calc(26px + env(safe-area-inset-bottom,0px));animation:up .2s ease-out}@keyframes up{from{translate:0 60px;opacity:0}}
 @media(min-width:680px){.shade:not(.topp){align-items:center}.sheet{}}
@@ -168,7 +168,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 
 <script src="supabase.js"></script>
 <script src="config.js?v=e35c2eed"></script>
-<script src="koppling.js?v=365a3b3b"></script>
+<script src="koppling.js?v=c9572def"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 {
@@ -394,7 +394,7 @@ function drawJobs(){
 const vProc=()=>`<div class="w"><div class="form"><h1 id="jobhead"></h1><p class="soft" id="jobsub" style="margin:-10px 0 0"></p></div></div><div id="jobs" style="margin:18px 0"></div><div class="w"><div class="two" style="max-width:720px"><button class="main" data-a="more">${ic('plus')}Lägg till fler</button><a class="btn" href="#">Till kokböckerna</a></div><div id="links"></div></div>`;
 const vImport=()=>!formOpen&&visJobs().length?vProc():`${visJobs().length?'<div id="jobs"></div>':''}<div class="w"><div class="form"><h1>Lägg till recept</h1><p class="soft" style="margin:-10px 0 0">Claude översätter till svenska och metriska mått. Mängder som saknas i originalet lämnas tomma.</p>
 <label for="paste">Länk eller text<textarea id="paste" rows="3" placeholder="Klistra in en eller flera länkar, eller hela receptet">${esc(paste)}</textarea></label>
-<div class="fld"><b>Foto till receptet</b>${foto?`<div class="ft"><img src="${fotoUrl}" alt="Valt foto"><button data-a="nofoto">Ta bort</button></div>`:`<label class="btn ftb" for="foto">${ic('plus')}Lägg till foto<input class="sr" type="file" id="foto" accept="image/jpeg,image/png,image/webp"></label>`}</div>
+<div class="fld"><b>Foto till receptet</b>${foto?`<div class="ft"><img src="${fotoUrl}" alt="Valt foto"><button data-a="cropny">Beskär</button><button data-a="nofoto">Ta bort</button></div>`:`<label class="btn ftb" for="foto">${ic('plus')}Lägg till foto<input class="sr" type="file" id="foto" accept="image/jpeg,image/png,image/webp"></label>`}</div>
 <div class="fld"><b id="tb-l">Lägg i en eller flera kokböcker</b><div class="tbs">${(l=>(l.length?l:[null]).map((b,n)=>`<button ${n?'':'id="tobook"'} class="pickb ${b?kb(b):''}" data-a="target" data-v="${b?b.id:''}" aria-describedby="tb-l"><span>${b?esc(b.title):'Ingen kokbok'}</span>${n===Math.max(0,l.length-1)?ic('down'):''}</button>`).join(''))(books.filter(b=>toBook.includes(b.id)))}</div></div>
 <div class="two"><button class="main" data-a="paste">Importera</button><button data-a="avbryt">Avbryt</button></div>
 <h2 style="margin-top:14px">Har du receptet som PDF eller bild?</h2>
@@ -466,7 +466,7 @@ function vEdit(r){if(draft?.id!==r.id)draft=draftOf(r);const d=draft,nw=r===fres
 <label for="f-steps">Steg<small>Tom rad mellan stegen. Mängder inom {{ }} skalas med portionerna.</small><textarea id="f-steps" data-f="steps" rows="12">${esc(d.steps)}</textarea></label>
 <label for="f-notes">Anteckningar<textarea id="f-notes" data-f="notes" rows="4">${esc(d.notes)}</textarea></label>
 ${nw?'<p class="soft" style="margin:0">Foto kan du lägga till när receptet är sparat.</p>':`<h2>Foto</h2>${r.photo?`<img class="photo" src="${blobUrl(r.photo)}" alt="">`:'<p class="soft" style="margin:0">Receptet har inget foto.</p>'}
-<div class="row">${(r.pages||[]).map((p,i)=>`<button data-a="crop" data-i="${i}">Beskär från sida ${i+1}</button>`).join('')}<label class="btn" style="display:inline-flex" for="f-photo">Välj nytt foto</label><input class="sr" type="file" id="f-photo" accept="image/jpeg,image/png,image/webp">${r.photo?'<button data-a="nophoto">Ta bort foto</button>':''}</div>
+<div class="row">${(r.pages||[]).map((p,i)=>`<button data-a="crop" data-i="${i}">Beskär från sida ${i+1}</button>`).join('')}<label class="btn" style="display:inline-flex" for="f-photo">Välj nytt foto</label><input class="sr" type="file" id="f-photo" accept="image/jpeg,image/png,image/webp">${r.photo?'<button data-a="cropf">Beskär fotot</button><button data-a="nophoto">Ta bort foto</button>':''}</div>
 <div style="margin-top:14px"><button data-a="del" style="color:var(--red)">${ic('trash')}${delArm?'Tryck igen för att ta bort för gott':'Ta bort receptet'}</button></div>`}</div></div>`}
 
 /* ---------- ark ---------- */
@@ -528,15 +528,32 @@ const visaBtn=n=>`<button class="vis" data-a="steging" data-n="${n}">Visa ingred
 function drawCook(){$('cook')?.remove();if(!cook)return;const r=recipes.find(x=>x.id===cook.id);if(!r)return cook=null;const k=factor(r),n=r.steps.length,d=document.createElement('div');d.className='cook';d.id='cook';d.setAttribute('role','dialog');d.setAttribute('aria-label','Laga '+r.title);
   d.innerHTML=`<div class="row"><b style="flex:1">${esc(r.title)}</b><button data-a="cooking" style="flex:none">Ingredienser</button><button data-a="cookx" style="flex:none">Stäng</button></div>${cook.ing?`<div class="ingl">${r.ings.map(i=>`<div><b>${esc(amt(i,k))}</b> ${esc(i.name)}${i.note?', '+esc(i.note):''}</div>`).join('')}</div>`:''}<div class="txt"><div class="sr0"><small>Steg ${cook.i+1} av ${n}</small>${r.ings?.length?visaBtn(cook.i):''}</div><div>${scaleStep(r.steps[cook.i],k)}</div></div><div class="two"><button data-a="prev" ${cook.i?'':'disabled'}>Tillbaka</button><button class="main" data-a="${cook.i<n-1?'next':'cookok'}">${cook.i<n-1?'Nästa':'Klar'}</button></div>`;document.body.append(d)}
 
-function openCrop(r,i){
-  const src=window.ksBild(r.pages[i]),d=document.createElement('div');d.className='crop';let b=null,s=null;
-  d.innerHTML=`<div class="row"><b style="flex:1">Dra en ruta runt matfotot</b><button id="c-x">Avbryt</button><button class="main" id="c-ok" disabled>Använd</button></div><div class="img"><img alt="Originalsida" src="${src}"><i hidden></i></div>`;
-  document.body.append(d);const box=d.querySelector('.img'),m=d.querySelector('i'),pos=e=>{const q=box.getBoundingClientRect(),c=z=>Math.min(1,Math.max(0,z));return[c((e.clientX-q.left)/q.width),c((e.clientY-q.top)/q.height)]};
-  box.onpointerdown=e=>{s=pos(e);box.setPointerCapture(e.pointerId)};
-  box.onpointermove=e=>{if(!s)return;const p=pos(e);b={x0:Math.min(s[0],p[0]),x1:Math.max(s[0],p[0]),y0:Math.min(s[1],p[1]),y1:Math.max(s[1],p[1])};m.hidden=false;m.style.cssText=`left:${b.x0*100}%;top:${b.y0*100}%;width:${(b.x1-b.x0)*100}%;height:${(b.y1-b.y0)*100}%`;d.querySelector('#c-ok').disabled=b.x1-b.x0<.04||b.y1-b.y0<.02};
-  box.onpointerup=box.onpointercancel=()=>s=null;
-  d.querySelector('#c-x').onclick=()=>d.remove();
-  d.querySelector('#c-ok').onclick=async()=>{try{await setPhoto(r,await cropBlob(src,b));d.remove()}catch(e){toast('Det gick inte att beskära. Välj ett foto i stället.')}};
+/* Startar med hela bilden vald. klar(blob) får den beskurna bilden. */
+async function openCrop(kalla,klar,rubrik){
+  let blob;try{blob=typeof kalla==='string'?await fetch(kalla,{cache:'reload'}).then(x=>{if(!x.ok)throw 0;return x.blob()}):kalla}catch(e){return toast('Bilden gick inte att öppna. Försök igen.')}
+  const src=URL.createObjectURL(blob),d=document.createElement('div');d.className='crop';d.setAttribute('role','dialog');d.setAttribute('aria-label','Beskär foto');let b={x0:0,x1:1,y0:0,y1:1},g=null;
+  d.innerHTML=`<p><b>${rubrik||'Beskär fotot'}</b><br>Dra i hörnen eller kanterna. Dra mitt i rutan för att flytta den.</p><div class="img"><img alt="" src="${src}"><i><u></u><u></u><u></u><u></u></i></div><div class="two"><button id="c-x">Avbryt</button><button class="main" id="c-ok">Använd</button></div>`;
+  document.body.append(d);const box=d.querySelector('.img'),m=d.querySelector('i'),ok=d.querySelector('#c-ok');
+  const rita=()=>m.style.cssText=`left:${b.x0*100}%;top:${b.y0*100}%;width:${(b.x1-b.x0)*100}%;height:${(b.y1-b.y0)*100}%`;rita();
+  const stang=()=>{URL.revokeObjectURL(src);d.remove()},kl=(z,a,c)=>Math.min(c,Math.max(a,z));
+  d.onpointerdown=e=>{if(e.target.closest('button,p'))return;const q=box.getBoundingClientRect(),x=(e.clientX-q.left)/q.width,y=(e.clientY-q.top)/q.height,mx=Math.min(34/q.width,(b.x1-b.x0)/3),my=Math.min(34/q.height,(b.y1-b.y0)/3),ux=34/q.width,uy=34/q.height;
+    if(x<b.x0-ux||x>b.x1+ux||y<b.y0-uy||y>b.y1+uy)return;
+    g={x,y,b:{...b},v:x<b.x0+mx,h:x>b.x1-mx,u:y<b.y0+my,n:y>b.y1-my,q};try{d.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()};
+  d.onpointermove=e=>{if(!g)return;const q=g.q,dx=(e.clientX-q.left)/q.width-g.x,dy=(e.clientY-q.top)/q.height-g.y,o=g.b,w=Math.min(.9,56/q.width),h=Math.min(.9,56/q.height);
+    if(g.v||g.h||g.u||g.n){b={...o};if(g.v)b.x0=kl(o.x0+dx,0,o.x1-w);if(g.h)b.x1=kl(o.x1+dx,o.x0+w,1);if(g.u)b.y0=kl(o.y0+dy,0,o.y1-h);if(g.n)b.y1=kl(o.y1+dy,o.y0+h,1)}
+    else{const x=kl(dx,-o.x0,1-o.x1),y=kl(dy,-o.y0,1-o.y1);b={x0:o.x0+x,x1:o.x1+x,y0:o.y0+y,y1:o.y1+y}}rita()};
+  d.onpointerup=d.onpointercancel=()=>g=null;
+  d.querySelector('#c-x').onclick=stang;
+  ok.onclick=async()=>{ok.disabled=true;ok.textContent='Sparar …';try{await klar(await cropBlob(src,b));stang()}catch(e){ok.disabled=false;ok.textContent='Använd';toast('Det gick inte att spara fotot. Försök igen.')}};
+}
+/* Beskärning av receptets eget foto går att ångra en stund, innan originalet tas bort. */
+async function beskarFoto(r){
+  if(!r.photo)return;const old=r.photo;
+  openCrop(window.ksBild(old),async bl=>{
+    const id=(await assets.upload(bl)).id;await db.doc('recipes/'+r.id).update({photo:id});r.photo=id;render(true);
+    const tid=setTimeout(()=>assets.delete(old).catch(()=>{}),9000);
+    undo=async()=>{clearTimeout(tid);await db.doc('recipes/'+r.id).update({photo:old});const x=recipes.find(z=>z.id===r.id);if(x)x.photo=old;assets.delete(id).catch(()=>{});render(true);toast('Hela fotot är tillbaka.')};
+    toast('Fotot är beskuret.',true)});
 }
 async function setPhoto(r,blob){const old=r.photo,id=blob?(await assets.upload(blob)).id:null;await db.doc('recipes/'+r.id).update({photo:id});r.photo=id;if(old)assets.delete(old).catch(()=>{});render(true);toast(blob?'Fotot är bytt.':'Fotot är borttaget.')}
 
@@ -676,7 +693,7 @@ const ACT={
   save:async()=>{const r=cur(),d=draft;if(!d.title.trim())return toast('Receptet behöver ett namn.');await save(r,{title:d.title.trim(),servings:num(String(d.servings)),time:d.time.trim(),category:d.category,ings:parseLines(d.ings,r.ings),...(st=>st.join('|')===(r.steps||[]).join('|')?{}:{steps:st,origSteps:st.length===r.steps?.length?origSteps(r):[],sflags:st.length===r.steps?.length?r.sflags||[]:[]})(d.steps.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean)),notes:d.notes.trim()});delete port[r.id];delete ticks[r.id];setDone(r,[]);draft=null;location.hash='r-'+r.id;toast('Sparat.')},
   cancel:()=>{const r=cur(),n=r===fresh;draft=null;location.hash=n?origin:'r-'+r.id},
   webphoto:async b=>{const r=cur();b.disabled=true;b.querySelector('span').textContent='Hämtar …';try{const im=r.imgs?.length?r.imgs:(await fetchLink(r.url)).imgs,p=await webPhoto(im);if(p)await setPhoto(r,p);else toast('Hittade inget foto att hämta på sidan.')}catch(e){toast(e?.msg||'Fotot gick inte att hämta.')}if(route().id===r.id&&!r.photo)render(true)},
-  crop:b=>openCrop(cur(),+b.dataset.i),nophoto:()=>setPhoto(cur(),null),
+  crop:b=>{const r=cur();openCrop(window.ksBild(r.pages[+b.dataset.i]),bl=>setPhoto(r,bl),'Välj ut matfotot')},cropf:()=>beskarFoto(cur()),cropny:()=>openCrop(foto,async bl=>setFoto(new File([bl],'foto.jpg',{type:bl.type||'image/jpeg'}))),nophoto:()=>setPhoto(cur(),null),
   del:async()=>{if(!delArm){delArm=true;return render(true)}const r=cur();await db.doc('recipes/'+r.id).delete();recipes=recipes.filter(x=>x!==r);for(const a of[r.photo,...(r.pages||[])])if(a)assets?.delete(a).catch(()=>{});draft=null;location.hash='';toast('Receptet är borttaget.')},
   addshop:async()=>{const e=$('add'),l=parseLines(e.value);if(!l.length)return;e.value='';await addShop(l,'')},
   clear:()=>Promise.all(shop.filter(s=>s.done).map(s=>db.doc('shopping/'+s.id).delete())),
@@ -691,7 +708,7 @@ document.addEventListener('change',async e=>{const t=e.target;try{
   else if(t.dataset.rk){await setBook(recipes.find(r=>r.id===t.dataset.rk),sheet.bid,t.checked);render(true)}
   else if(t.id==='foto'){if(t.files[0])setFoto(t.files[0])}
   else if(t.id==='file'||t.id==='sheetfile'){if(t.id==='sheetfile')toBook=route().v==='bok'&&route().id!=='utan'?[route().id]:[];if(!sample||!db)toast('Importen kräver att du är inloggad.');else addFiles(t.files);t.value='';if(sheet)closeSheet()}
-  else if(t.id==='f-photo'&&t.files[0])await setPhoto(cur(),await shrink(t.files[0],1400));
+  else if(t.id==='f-photo'&&t.files[0]){const r=cur(),f=t.files[0];t.value='';openCrop(f,bl=>setPhoto(r,bl))}
   else if(t.dataset.t){const id=route().id,s=ticks[id]||(ticks[id]=new Set());t.checked?s.add(+t.dataset.t):s.delete(+t.dataset.t)}
   else if(t.dataset.s)await db.doc('shopping/'+t.dataset.s).update({done:t.checked});
 }catch(x){toast('Det gick inte att spara. Försök igen.')}});
