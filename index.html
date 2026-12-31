@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8">
 <title>Knivsöder</title>
-<meta name="version" content="37965d47f7">
+<meta name="version" content="0f3f4d6a99">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#e91b23">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -166,6 +166,9 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .shade:not(.topp) .sheet .top{position:sticky;top:-20px;z-index:2;background:var(--bg);margin:-20px -20px 0;padding:20px 20px 12px}.lag .sheet{max-height:62vh}.si li{padding:11px 0}.si small{display:block;color:var(--soft)}
 .hero .bar{min-height:72px}.hero .bar>:last-child{margin-inline-start:auto}.hero .bar .flyt{position:fixed;z-index:3;left:18px;top:calc(14px + env(safe-area-inset-top,0px));box-shadow:0 2px 12px #0004}
 @media(min-width:760px){.hero .bar .flyt{left:calc(max(0px,(100vw - 1080px)/2) + max(18px,4vw) + 16px)}}
+.hero .bar .flyt{transition:top .28s ease,left .28s ease,width .28s ease,height .28s ease}nav{transition:translate .28s ease}
+.ner nav{translate:calc(-50% + 36px)}.ner .hero .bar .flyt{top:calc(100% - 81px - env(safe-area-inset-bottom,0px));left:calc(50% - 170px);width:62px;height:62px;box-shadow:var(--sh)}.ner .hero .bar .flyt svg{width:26px;height:26px}
+@media(max-width:359px){.ner nav a{width:78px}.ner nav{translate:calc(-50% + 36px)}.ner .hero .bar .flyt{left:calc(50% - 156px)}}
 </style>
 
 <script src="supabase.js"></script>
@@ -716,6 +719,8 @@ document.addEventListener('change',async e=>{const t=e.target;try{
 }catch(x){toast('Det gick inte att spara. Försök igen.')}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='add')ACT.addshop();if(e.key==='Enter'&&e.target.id==='booktitle')ACT.savebook().catch(()=>toast('Det gick inte att spara. Försök igen.'));if(e.key==='Escape'&&sheet)return closeSheet();if(cook){const n=recipes.find(r=>r.id===cook.id).steps.length;if(e.key==='Escape')ACT.cookx();if(e.key==='ArrowRight'&&cook.i<n-1)ACT.next();if(e.key==='ArrowLeft'&&cook.i)ACT.prev()}});
 for(const n of['dragover','dragleave','drop'])document.addEventListener(n,e=>{const d=$('drop');if(!d)return;e.preventDefault();d.classList.toggle('over',n==='dragover');if(n==='drop'&&e.dataTransfer.files.length){if(sample&&db)addFiles(e.dataTransfer.files);else toast('Importen kräver att du är inloggad.')}});
+const nere=()=>{const c=document.body.classList;c.toggle('ner',route().v==='r'&&skY()>(c.contains('ner')?20:60))};
+addEventListener('scroll',nere,{passive:true});
 addEventListener('hashchange',()=>{setTimeout(wake,0);cook=null;drawCook();if(sheet)closeSheet();render()});
 addEventListener('claude:export',e=>e.detail.setRows('#grid',recipes.map(r=>({Recept:r.title,Kategori:r.category,Kokböcker:booksOf(r).map(b=>b.title).join(', '),Tid:r.time||'',Portioner:String(r.servings||''),Ingredienser:linesOf(r)}))));
 
